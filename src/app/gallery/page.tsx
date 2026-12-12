@@ -71,14 +71,6 @@ const galleryImages: GalleryImage[] = [
     eventType: "Corporate"
   },
   {
-    id: "7",
-    title: "Portable Mini Golf Experience",
-    src: "/7-portable-miniature-golf.jpg",
-    alt: "Premium portable mini golf setup",
-    category: "Course Setup",
-    eventType: "Events"
-  },
-  {
     id: "8",
     title: "Work Function Entertainment",
     src: "/8-work-function-fun-portable-mini-golf.jpg",
