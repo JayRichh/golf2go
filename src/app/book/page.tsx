@@ -4,7 +4,8 @@ import { Text } from "~/components/ui/Text";
 import SimpleBookingForm from "./SimpleBookingForm";
 import { HelpSection } from "./components/HelpSection";
 import { generateBookingSchema, generateFormSchema } from "./schema";
-import { SITE_URL } from '~/lib/site';
+import { PHONE, PHONE_HREF, SITE_URL } from '~/lib/site';
+import { Phone } from "lucide-react";
 
 export { generateMetadata } from "./metadata";
 
@@ -36,6 +37,15 @@ export default function BookPage() {
                 marked with * are required.
               </Text>
             </header>
+            {/* Phones and tablets: the call option comes before the form, not after it */}
+            <a
+              href={PHONE_HREF}
+              className="mt-6 inline-flex min-h-11 items-center gap-3 text-primary underline hover:no-underline xl:hidden"
+            >
+              <Phone className="h-5 w-5" aria-hidden="true" />
+              <span className="font-medium text-foreground">Call Us</span>
+              <span className="text-xl font-bold">{PHONE}</span>
+            </a>
             <div className="mt-8">
               <SimpleBookingForm />
             </div>
