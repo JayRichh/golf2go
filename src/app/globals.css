@@ -7,7 +7,7 @@
     --background-secondary: #f7f7f7;
     --foreground: #000000;
     --foreground-secondary: #333333;
-    --foreground-muted: #6b7280; /* placeholders and helper text */
+    --foreground-muted: #4b5563; /* placeholders and helper text: 7.56:1 on white */
     --primary: #005a00; /* Golf green: 8.53:1 on white, 7.96:1 on #f7f7f7, 8.15:1 on #f0fdf4 (AAA) */
     --primary-foreground: #ffffff;
     --primary-hover: #004d00; /* 10.19:1 on white */
