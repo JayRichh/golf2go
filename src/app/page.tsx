@@ -12,6 +12,7 @@ import { Text } from "~/components/ui/Text";
 import { PRICES_PATH } from "~/lib/event-types";
 import { locations } from "~/lib/locations";
 import { FROM_PRICE, PRICE_BANDS } from "~/lib/prices";
+import { WHATS_INCLUDED } from "~/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { generateMetadata } = await import('./page/metadata');
@@ -62,15 +63,6 @@ const offers = [
     alt: "Twin Hedges",
     band: PRICE_BANDS[1],
   },
-];
-
-const benefits = [
-  "Full delivery, setup and pack-down",
-  "Indoor and outdoor courses",
-  "3, 6 and 9 hole layouts",
-  "Hole in One Challenge",
-  "Great for all ages",
-  "Parties, fundraisers & corporate events",
 ];
 
 const serviceAreas = [
@@ -340,7 +332,7 @@ export default function HomePage() {
                 smoothly — indoors or out.
               </Text>
               <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {benefits.map((benefit) => (
+                {WHATS_INCLUDED.map((benefit) => (
                   <div key={benefit} className="flex items-center gap-3">
                     <CheckCircle className="h-5 w-5 flex-shrink-0 text-primary" />
                     <Text variant="base" className="text-foreground-secondary">
