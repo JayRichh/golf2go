@@ -1,7 +1,7 @@
 {
-  "name": "Portable Mini Golf Professional NZ - Golf 2 Go",
+  "name": "Golf 2 Go NZ - Portable Mini Golf Hire",
   "short_name": "Golf 2 Go NZ",
-  "description": "Professional portable mini golf hire service in New Zealand. Premium mobile mini golf setups for events and functions. Based in Palmerston North.",
+  "description": "Portable mini golf and mini putt hire, delivered, set up and packed down. Based in Palmerston North.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -16,22 +16,6 @@
     "professional services",
     "recreation",
     "sports"
-  ],
-  "screenshots": [
-    {
-      "src": "/2-parties-and-events-golf2go-portable-miniature-golf.jpg",
-      "sizes": "1200x630",
-      "type": "image/jpeg",
-      "platform": "wide",
-      "label": "Professional Portable Mini Golf Setup"
-    },
-    {
-      "src": "/17-golf2go-portable-miniature-golf-close-up.jpg",
-      "sizes": "1200x630",
-      "type": "image/jpeg",
-      "platform": "wide",
-      "label": "Portable Mini Golf Course Details"
-    }
   ],
   "icons": [
     {
@@ -69,18 +53,5 @@
       "url": "/gallery",
       "description": "View our portable mini golf setups"
     }
-  ],
-  "related_applications": [],
-  "prefer_related_applications": false,
-  "iarc_rating_id": "",
-  "share_target": {
-    "action": "/book",
-    "method": "GET",
-    "enctype": "application/x-www-form-urlencoded",
-    "params": {
-      "title": "title",
-      "text": "text",
-      "url": "url"
-    }
-  }
+  ]
 }

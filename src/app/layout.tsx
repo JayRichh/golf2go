@@ -239,7 +239,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en-NZ" className={`${geist.variable} antialiased`}>
       <head>
-        <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#008000" />
         <meta name="format-detection" content="telephone=yes" />
         <meta name="mobile-web-app-capable" content="yes" />
