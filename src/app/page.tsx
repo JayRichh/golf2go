@@ -11,6 +11,7 @@ import { Container } from "~/components/ui/Container";
 import { Text } from "~/components/ui/Text";
 import { PRICES_PATH } from "~/lib/event-types";
 import { locations } from "~/lib/locations";
+import { FROM_PRICE, PRICE_BANDS } from "~/lib/prices";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { generateMetadata } = await import('./page/metadata');
@@ -50,6 +51,7 @@ const offers = [
     points: ["Quick to set up, big on fun", "Great for prizes and promotions", "Full equipment and support"],
     image: "/9-portable-mini-putt.jpg",
     alt: "Professional portable mini putt course",
+    band: PRICE_BANDS[0],
   },
   {
     title: "3, 6 & 9 Hole Courses",
@@ -58,6 +60,7 @@ const offers = [
     points: ["Multiple course configurations", "Indoor and outdoor setups", "Delivery, setup and pack-down"],
     image: "/1-Twin-Hedges-3-3m-x-75m.jpg",
     alt: "Twin Hedges",
+    band: PRICE_BANDS[1],
   },
 ];
 
@@ -167,7 +170,7 @@ export default function HomePage() {
                 name: "How much does mini golf hire cost?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "Mini golf hire starts from $190 NZD. Pricing depends on course size, hire duration and location. Contact us for a free portable mini golf hire quote for your event."
+                  text: `Mini golf hire starts from $${FROM_PRICE} NZD. Pricing depends on course size, hire duration and location. Contact us for a free portable mini golf hire quote for your event.`
                 }
               },
               {
@@ -221,6 +224,10 @@ export default function HomePage() {
                 <h3 className="mt-6 text-2xl font-semibold leading-tight tracking-tight">
                   {offer.title}
                 </h3>
+                <p className="mt-2 text-lg">
+                  <span className="text-foreground-secondary">From </span>
+                  <span className="text-2xl font-bold text-primary">${offer.band.low}</span>
+                </p>
                 <p className="mt-3 text-foreground-secondary">{offer.description}</p>
                 <ul className="mt-6 space-y-3">
                   {offer.points.map((point) => (
@@ -239,7 +246,7 @@ export default function HomePage() {
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </Link>
             <Text variant="lg" className="mx-auto mt-8 max-w-2xl text-foreground-secondary">
-              Hire starts from $190. See our{" "}
+              Hire starts from ${FROM_PRICE}. See our{" "}
               <Link href={`/${PRICES_PATH}`} className="text-primary underline hover:no-underline">
                 mini golf hire prices
               </Link>{" "}
