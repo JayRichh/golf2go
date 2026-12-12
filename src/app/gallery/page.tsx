@@ -1,4 +1,5 @@
 
+import { CtaBand } from "~/components/CtaBand";
 import { PhotoHero } from "~/components/PhotoHero";
 import { Container } from "~/components/ui/Container";
 import { ImagePreview } from "~/components/ui/ImagePreview";
@@ -340,6 +341,10 @@ export default function GalleryPage() {
           </div>
           </Container>
         </section>
+
+        <CtaBand title="Ready to Book Your Mini Golf Hire?">
+          Tell us about your event and we&apos;ll send you a free, no-obligation quote.
+        </CtaBand>
       </div>
     </>
   );
