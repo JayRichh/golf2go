@@ -15,12 +15,16 @@ const SMTP2GO_API_URL = "https://api.smtp2go.com/v3/email/send";
 const SENDER_EMAIL = process.env.SMTP_SENDER_EMAIL || "contact@golf2go.nz";
 const RECIPIENT_EMAIL = process.env.CONTACT_RECIPIENT_EMAIL || "golf2go2017@gmail.com";
 
-export async function sendEmail(formData: EmailFormData) {
-  if (!process.env.NEXT_SMTP_KEY) {
-    throw new Error("NEXT_SMTP_KEY environment variable is not set");
-  }
+export const escapeHtml = (v: string) =>
+  v.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-  const htmlBody = `
+/** The owner's booking email. Every form value is HTML-escaped first. */
+export function bookingEmailHtml(raw: EmailFormData) {
+  const formData = Object.fromEntries(
+    Object.entries(raw).map(([k, v]) => [k, v && escapeHtml(v)])
+  ) as EmailFormData;
+
+  return `
       <div style="background:#f4f4f4;padding:20px;font-family:Arial,sans-serif;font-size:14px;color:#333;">
         <div style="max-width:600px;margin:0 auto;background:#fff;border:1px solid #ddd;border-radius:6px;overflow:hidden;">
           <div style="background:#004a2f;padding:20px;text-align:center;color:#fff;">
@@ -51,6 +55,14 @@ export async function sendEmail(formData: EmailFormData) {
         </div>
       </div>
     `;
+}
+
+export async function sendEmail(formData: EmailFormData) {
+  if (!process.env.NEXT_SMTP_KEY) {
+    throw new Error("NEXT_SMTP_KEY environment variable is not set");
+  }
+
+  const htmlBody = bookingEmailHtml(formData);
 
   const payload = {
     api_key: process.env.NEXT_SMTP_KEY,
