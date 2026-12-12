@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Footer } from "~/components/layout/footer";
 import { Navbar } from "~/components/layout/navbar";
 import { Analytics } from "@vercel/analytics/react"
+import { MobileActionBar } from "~/components/MobileActionBar";
 import { TrackClicks } from "~/components/TrackClicks";
 import { FROM_PRICE, TOP_PRICE } from "~/lib/prices";
 import { ORG_ID, SITE_URL, imageSize, openingHoursSpecification } from "~/lib/site";
@@ -269,6 +270,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {children}
         </main>
         <Footer />
+        <MobileActionBar />
 
         {/* Overlay for mobile menu */}
         <div id="mobile-menu-overlay" />
