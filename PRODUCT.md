@@ -68,7 +68,7 @@ The course comes to the event; the customer does not go to a course. The service
 
 - **Layout photos:** 18 photographs with each layout's dimensions in the filename, in `public/` (for example `1-Twin-Hedges-3-3m-x-75m.jpg` and `29-Alcapoco-3-3m-x-75.jpg`). `/courses` shows only 6 of them.
 - **Event photos:** `2-parties-and-events-…jpg`, `3-fun-portable-mini-golf.jpg`, `8-work-function-fun-…jpg` and others, plus the `/gallery` set.
-- **Two client-branded images:** `30-Tiger-400x400-Golf-Tournaments.jpg` and `6-Forefront-400x400-Auckland-Forefront.jpg`. What they represent is unknown, and they must not be presented as endorsements until confirmed.
+- **Two client-branded images:** `30-Tiger-400x400-Golf-Tournaments.jpg` and `6-portable-mini-golf-corporate-event.jpg`. What they represent is unknown, and they must not be presented as endorsements until confirmed.
 - **Terms of hire:** PDF and DOC, 2025-26.
 - **Absent:** testimonials, reviews, case studies, client lists, ratings and counts of events delivered. Future work must not invent any of these.
 

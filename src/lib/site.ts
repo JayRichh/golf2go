@@ -38,7 +38,7 @@ const IMAGE_SIZES: Record<string, { width: number; height: number }> = {
   '/2-parties-and-events-golf2go-portable-miniature-golf.jpg': { width: 1060, height: 596 },
   '/3-fun-portable-mini-golf.jpg': { width: 1060, height: 596 },
   '/4-portable-miniature-golf.jpg': { width: 992, height: 558 },
-  '/6-Forefront-400x400-Auckland-Forefront.jpg': { width: 400, height: 400 },
+  '/6-portable-mini-golf-corporate-event.jpg': { width: 400, height: 400 },
   '/7-portable-miniature-golf.jpg': { width: 992, height: 558 },
   '/8-work-function-fun-portable-mini-golf.jpg': { width: 1060, height: 455 },
   '/9-portable-mini-putt.jpg': { width: 787, height: 576 },
@@ -60,3 +60,10 @@ export const WHATS_INCLUDED = [
   'Great for all ages',
   'Parties, fundraisers & corporate events',
 ] as const
+
+export const PAST_DATE_MESSAGE = "Event date can't be in the past"
+
+/** True for a YYYY-MM-DD date that is today or later in New Zealand time (the server runs in UTC). */
+export const isBookableDate = (v: string, now = new Date()): boolean =>
+  /^\d{4}-\d{2}-\d{2}$/.test(v) &&
+  v >= now.toLocaleDateString('en-CA', { timeZone: 'Pacific/Auckland' })

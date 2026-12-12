@@ -13,8 +13,8 @@ export async function generateMetadata() {
         alt: 'Hire Professional Portable Mini Golf - Event Setup',
       },
       {
-        url: '/6-Forefront-400x400-Auckland-Forefront.jpg',
-        ...imageSize('/6-Forefront-400x400-Auckland-Forefront.jpg'),
+        url: '/6-portable-mini-golf-corporate-event.jpg',
+        ...imageSize('/6-portable-mini-golf-corporate-event.jpg'),
         alt: 'Mini Golf Course Rental - Professional Installation',
       }
     ]

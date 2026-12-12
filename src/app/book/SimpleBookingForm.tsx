@@ -9,7 +9,7 @@ import { FormCheckbox } from "~/components/ui/FormCheckbox";
 import { FormField } from "~/components/ui/FormField";
 import { Text } from "~/components/ui/Text";
 import { calculatePrice } from "~/lib/prices";
-import { PHONE, PHONE_HREF } from "~/lib/site";
+import { PAST_DATE_MESSAGE, PHONE, PHONE_HREF } from "~/lib/site";
 
 /** Today as YYYY-MM-DD in the visitor's own time zone (toISOString would give the UTC date). */
 const localToday = () => new Date().toLocaleDateString("en-CA");
@@ -28,7 +28,7 @@ const validationSchema = z.object({
   eventDate: z
     .string()
     .min(1, "Event date is required")
-    .refine((v) => v >= localToday(), "Event date can't be in the past"),
+    .refine((v) => v >= localToday(), PAST_DATE_MESSAGE),
   eventLocation: z.string().min(1, "Event location is required"),
   numberOfParticipants: optionalCount,
   numberOfHoles: z.string().min(1, "Number of holes is required"),
