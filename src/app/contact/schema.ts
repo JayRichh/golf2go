@@ -1,4 +1,4 @@
-import { ORG_ID } from '~/lib/site';
+import { ORG_ID, openingHoursSpecification } from '~/lib/site';
 
 // The full LocalBusiness node (@id ORG_ID) is declared once in the root
 // layout. Reference it by @id here instead of redeclaring it.
@@ -29,18 +29,5 @@ export const generateContactFormSchema = () => ({
   "email": "admin@golf2go.co.nz",
   "availableLanguage": ["English"],
   "areaServed": "NZ",
-  "hoursAvailable": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-      "Sunday"
-    ],
-    "opens": "08:00",
-    "closes": "20:00"
-  }
+  "hoursAvailable": openingHoursSpecification
 });

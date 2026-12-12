@@ -6,6 +6,23 @@ export const SITE_URL = 'https://www.golf2go.co.nz'
 export const SITE_NAME = 'Golf 2 Go NZ'
 export const PHONE = '021 849931'
 export const EMAIL = 'admin@golf2go.co.nz'
+/** tel: href for PHONE. */
+export const PHONE_HREF = 'tel:+6421849931'
+
+/** Business hours, shown on contact, the /book help panel, the footer and in JSON-LD. */
+export const HOURS = {
+  label: '8am to 8pm, 7 days',
+  opens: '08:00',
+  closes: '20:00',
+  days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+} as const
+
+export const openingHoursSpecification = {
+  '@type': 'OpeningHoursSpecification',
+  dayOfWeek: HOURS.days,
+  opens: HOURS.opens,
+  closes: HOURS.closes,
+}
 
 /** The single LocalBusiness node, declared once in the root layout. Reference it by @id everywhere else. */
 export const ORG_ID = `${SITE_URL}/#organization`

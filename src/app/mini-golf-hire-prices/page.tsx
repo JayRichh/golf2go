@@ -9,6 +9,7 @@ import { RelatedLinks } from "~/components/RelatedLinks";
 import { Container } from "~/components/ui/Container";
 import { Text } from "~/components/ui/Text";
 import { PRICES_PATH } from "~/lib/event-types";
+import { PRICE_BANDS, aggregateOffer, bandRange } from "~/lib/prices";
 import { ORG_ID, SITE_URL, absUrl, imageSize } from "~/lib/site";
 import { generateMetadata as buildMetadata } from "../seo.config";
 
@@ -24,16 +25,17 @@ export const metadata: Metadata = buildMetadata({
   images: [{ url: "/3-fun-portable-mini-golf.jpg", ...imageSize("/3-fun-portable-mini-golf.jpg"), alt: H1 }],
 });
 
+const [holeInOne, courses] = PRICE_BANDS;
 const priceBands = [
   {
-    name: "Hole in One Challenge",
-    range: "$190 – $500",
+    name: holeInOne.name,
+    range: bandRange(holeInOne),
     detail:
       "A single hole for promotions, stalls, prize draws and smaller parties. The price moves within the range with hire duration and location.",
   },
   {
-    name: "3, 6 & 9-Hole Courses",
-    range: "$575 – $2500",
+    name: courses.name,
+    range: bandRange(courses),
     detail:
       "A full portable mini golf course for birthdays, galas, weddings, conferences and team building. The exact figure depends on the number of holes, hire duration and location.",
   },
@@ -103,14 +105,7 @@ function buildSchema() {
       url,
       provider: { "@id": ORG_ID },
       areaServed: { "@type": "Country", name: "New Zealand" },
-      offers: {
-        "@type": "AggregateOffer",
-        priceCurrency: "NZD",
-        lowPrice: 190,
-        highPrice: 2500,
-        availability: "https://schema.org/InStock",
-        url: absUrl("book"),
-      },
+      offers: aggregateOffer(),
     },
     {
       "@context": "https://schema.org",

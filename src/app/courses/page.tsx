@@ -7,6 +7,7 @@ import { PhotoHero } from "~/components/PhotoHero";
 import { Container } from "~/components/ui/Container";
 import { Text } from "~/components/ui/Text";
 import { generateCoursesSchema, generateCourseTypesSchema, generateServiceSchema } from './schema';
+import { PRICE_BANDS, bandRange } from '~/lib/prices';
 import { SITE_URL } from '~/lib/site';
 import { metadata } from './metadata';
 
@@ -43,7 +44,7 @@ const courses: Course[] = [
       "Suitable for all ages",
     ],
     image: "/2-parties-and-events-golf2go-portable-miniature-golf.jpg",
-    priceRange: "$190 - $500",
+    priceRange: bandRange(PRICE_BANDS[0]),
     suitableFor: ["Parties & Birthdays", "Fundraisers", "Corporate Events"]
   },
   {
@@ -56,7 +57,7 @@ const courses: Course[] = [
       "Ideal for larger groups",
     ],
     image: "/3-fun-portable-mini-golf.jpg",
-    priceRange: "$575 - $2500",
+    priceRange: bandRange(PRICE_BANDS[1]),
     suitableFor: ["Big Events", "School Galas", "Corporate Functions"]
   },
 ];

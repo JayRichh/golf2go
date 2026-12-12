@@ -8,6 +8,7 @@ import { RelatedLinks } from "~/components/RelatedLinks";
 import { Container } from "~/components/ui/Container";
 import { Text } from "~/components/ui/Text";
 import type { Location } from "~/lib/locations";
+import { aggregateOffer } from "~/lib/prices";
 import { ORG_ID, SITE_URL, absUrl } from "~/lib/site";
 
 function buildSchema(location: Location) {
@@ -28,14 +29,7 @@ function buildSchema(location: Location) {
       "@type": "AdministrativeArea",
       name: location.areaServed,
     },
-    offers: {
-      "@type": "AggregateOffer",
-      priceCurrency: "NZD",
-      lowPrice: "190",
-      highPrice: "2500",
-      availability: "https://schema.org/InStock",
-      url: absUrl("book"),
-    },
+    offers: aggregateOffer(),
   };
 
   const breadcrumb = {

@@ -4,7 +4,9 @@ import type { Metadata } from "next";
 import { Footer } from "~/components/layout/footer";
 import { Navbar } from "~/components/layout/navbar";
 import { Analytics } from "@vercel/analytics/react"
-import { ORG_ID, SITE_URL, imageSize } from "~/lib/site";
+import { TrackClicks } from "~/components/TrackClicks";
+import { FROM_PRICE, TOP_PRICE } from "~/lib/prices";
+import { ORG_ID, SITE_URL, imageSize, openingHoursSpecification } from "~/lib/site";
 import "./globals.css";
 
 // Load fonts locally for better performance
@@ -27,7 +29,7 @@ export const metadata: Metadata = {
     default: "Golf 2 Go NZ | Mini Putt & Portable Mini Golf Hire | Wellington, Palmerston North, New Plymouth",
     template: "%s | Golf 2 Go NZ - Mini Putt & Portable Mini Golf Hire",
   },
-  description: "New Zealand's leading portable mini golf hire and mini putt service. Indoor mini golf Palmerston North, mini golf Wellington, New Plymouth mini golf. Professional portable mini golf hire nationwide.",
+  description: "Portable mini golf and mini putt hire from Palmerston North. Delivered, set up and packed down, indoors or outdoors, in Wellington, Taranaki and nationwide.",
   manifest: "/manifest.json",
   applicationName: "Golf 2 Go NZ",
   authors: [{ name: "Golf 2 Go NZ", url: SITE_URL }],
@@ -55,7 +57,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: "Golf 2 Go NZ",
     title: "Golf 2 Go NZ - Mini Putt & Portable Mini Golf Hire | Wellington, Palmerston North, New Plymouth",
-    description: "New Zealand's leading portable mini golf hire and mini putt service. Indoor mini golf Palmerston North, mini golf Wellington, New Plymouth mini golf. Professional portable mini golf hire nationwide.",
+    description: "Portable mini golf and mini putt hire from Palmerston North. Delivered, set up and packed down, indoors or outdoors, in Wellington, Taranaki and nationwide.",
     images: [
       {
         url: "/2-parties-and-events-golf2go-portable-miniature-golf.jpg",
@@ -72,7 +74,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Golf 2 Go NZ - Mini Putt & Portable Mini Golf Hire | Wellington, Palmerston North, New Plymouth",
-    description: "New Zealand's leading portable mini golf hire and mini putt service. Indoor mini golf Palmerston North, mini golf Wellington, New Plymouth mini golf. Professional portable mini golf hire nationwide.",
+    description: "Portable mini golf and mini putt hire from Palmerston North. Delivered, set up and packed down, indoors or outdoors, in Wellington, Taranaki and nationwide.",
     images: [
       "/2-parties-and-events-golf2go-portable-miniature-golf.jpg",
       "/17-golf2go-portable-miniature-golf-close-up.jpg"
@@ -106,11 +108,11 @@ const organizationSchema = {
     width: "512",
     height: "512"
   },
-  description: "New Zealand's leading portable mini golf hire and mini putt service provider",
+  description: "Portable mini golf and mini putt hire based in Palmerston North, delivered, set up and packed down at your venue",
   image: `${SITE_URL}/2-parties-and-events-golf2go-portable-miniature-golf.jpg`,
   telephone: "+64-21-849931",
   email: "admin@golf2go.co.nz",
-  priceRange: "$190-$2500",
+  priceRange: `$${FROM_PRICE}-$${TOP_PRICE}`,
   serviceType: [
     "Portable Mini Golf Hire",
     "Mini Putt Hire",
@@ -130,12 +132,7 @@ const organizationSchema = {
     latitude: -40.3523,
     longitude: 175.6082
   },
-  openingHoursSpecification: {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-    opens: "08:00",
-    closes: "20:00"
-  },
+  openingHoursSpecification,
   areaServed: [
     {
       "@type": "City",
@@ -223,7 +220,7 @@ const websiteSchema = {
   "@id": `${SITE_URL}/#website`,
   name: "Golf 2 Go NZ",
   url: SITE_URL,
-  description: "New Zealand's leading portable mini golf and mini putt hire service. Delivered and set up for parties, events, fundraisers and corporate functions nationwide.",
+  description: "Portable mini golf and mini putt hire. Delivered and set up for parties, events, fundraisers and corporate functions nationwide.",
   publisher: {
     "@id": ORG_ID
   },
@@ -277,6 +274,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <div id="mobile-menu-overlay" />
 
         <Analytics />
+        <TrackClicks />
       </body>
     </html>
   );

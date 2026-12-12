@@ -8,6 +8,7 @@ import { RelatedLinks } from "~/components/RelatedLinks";
 import { Container } from "~/components/ui/Container";
 import { Text } from "~/components/ui/Text";
 import type { EventType } from "~/lib/event-types";
+import { aggregateOffer } from "~/lib/prices";
 import { ORG_ID, SITE_URL, absUrl } from "~/lib/site";
 
 function buildSchema(event: EventType) {
@@ -28,14 +29,7 @@ function buildSchema(event: EventType) {
       "@type": "Country",
       name: "New Zealand",
     },
-    offers: {
-      "@type": "AggregateOffer",
-      priceCurrency: "NZD",
-      lowPrice: 190,
-      highPrice: 2500,
-      availability: "https://schema.org/InStock",
-      url: absUrl("book"),
-    },
+    offers: aggregateOffer(),
   };
 
   const breadcrumb = {

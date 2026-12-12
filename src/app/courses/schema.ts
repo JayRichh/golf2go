@@ -13,48 +13,16 @@ export const generateCoursesSchema = (baseUrl: string) => ({
       "name": "Hole in One Challenge",
       "provider": { "@id": ORG_ID },
       "description": "Single-hole portable mini golf setup — perfect for parties, promotions and competitions",
-      "brand": {
-        "@type": "Brand",
-        "name": "Golf 2 Go NZ"
-      },
       "category": "Portable Mini Golf Hire",
-      "image": `${baseUrl}/2-parties-and-events-golf2go-portable-miniature-golf.jpg`,
-      "offers": {
-        "@type": "Offer",
-        "price": "190",
-        "priceCurrency": "NZD",
-        "availability": "https://schema.org/InStock",
-        "url": `${baseUrl}/book`,
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "190",
-          "priceCurrency": "NZD"
-        }
-      }
+      "image": `${baseUrl}/2-parties-and-events-golf2go-portable-miniature-golf.jpg`
     },
     {
       "@type": "Service",
       "name": "9 Hole Course Hire",
       "provider": { "@id": ORG_ID },
       "description": "Full 9-hole portable mini golf course for events, fundraisers and corporate functions",
-      "brand": {
-        "@type": "Brand",
-        "name": "Golf 2 Go NZ"
-      },
       "category": "Portable Mini Golf Hire",
-      "image": `${baseUrl}/3-fun-portable-mini-golf.jpg`,
-      "offers": {
-        "@type": "Offer",
-        "price": "575",
-        "priceCurrency": "NZD",
-        "availability": "https://schema.org/InStock",
-        "url": `${baseUrl}/book`,
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "575",
-          "priceCurrency": "NZD"
-        }
-      }
+      "image": `${baseUrl}/3-fun-portable-mini-golf.jpg`
     }
   ]
 });
@@ -71,23 +39,7 @@ export const generateCourseTypesSchema = (baseUrl: string) => ({
         "name": "Twin Hedges",
         "provider": { "@id": ORG_ID },
         "description": "Portable mini golf course, 3.3m x 7.5m, with strategic hedge placements",
-        "image": `${baseUrl}/1-Twin-Hedges-3-3m-x-75m.jpg`,
-        "brand": {
-          "@type": "Brand",
-          "name": "Golf 2 Go NZ"
-        },
-        "offers": {
-          "@type": "Offer",
-          "priceCurrency": "NZD",
-          "availability": "https://schema.org/InStock",
-          "url": `${baseUrl}/book`,
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "priceCurrency": "NZD",
-            "minPrice": "190",
-            "maxPrice": "2500"
-          }
-        }
+        "image": `${baseUrl}/1-Twin-Hedges-3-3m-x-75m.jpg`
       }
     },
     {
@@ -98,23 +50,7 @@ export const generateCourseTypesSchema = (baseUrl: string) => ({
         "name": "Bridge over the River",
         "provider": { "@id": ORG_ID },
         "description": "Portable mini golf course, 3.3m x 9m, with an elevated bridge section",
-        "image": `${baseUrl}/19-Bridge-over-the-River-3-3m-x-9m.jpg`,
-        "brand": {
-          "@type": "Brand",
-          "name": "Golf 2 Go NZ"
-        },
-        "offers": {
-          "@type": "Offer",
-          "priceCurrency": "NZD",
-          "availability": "https://schema.org/InStock",
-          "url": `${baseUrl}/book`,
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "priceCurrency": "NZD",
-            "minPrice": "190",
-            "maxPrice": "2500"
-          }
-        }
+        "image": `${baseUrl}/19-Bridge-over-the-River-3-3m-x-9m.jpg`
       }
     },
     {
@@ -125,23 +61,7 @@ export const generateCourseTypesSchema = (baseUrl: string) => ({
         "name": "Multi Tunnels",
         "provider": { "@id": ORG_ID },
         "description": "Portable mini golf course, 2.8m x 9m, with multiple tunnel obstacles",
-        "image": `${baseUrl}/15-Multi-tunnels-2-8m-x-9m.jpg`,
-        "brand": {
-          "@type": "Brand",
-          "name": "Golf 2 Go NZ"
-        },
-        "offers": {
-          "@type": "Offer",
-          "priceCurrency": "NZD",
-          "availability": "https://schema.org/InStock",
-          "url": `${baseUrl}/book`,
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "priceCurrency": "NZD",
-            "minPrice": "190",
-            "maxPrice": "2500"
-          }
-        }
+        "image": `${baseUrl}/15-Multi-tunnels-2-8m-x-9m.jpg`
       }
     }
   ],
