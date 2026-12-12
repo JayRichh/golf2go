@@ -116,7 +116,7 @@ const extraAreas = locations.filter(
 
 export default function HomePage() {
   return (
-    <div className="overflow-x-hidden">
+    <div>
       {/* FAQ Schema */}
       <script
         type="application/ld+json"

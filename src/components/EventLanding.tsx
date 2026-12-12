@@ -70,7 +70,7 @@ export function EventLanding({ event }: { event: EventType }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
 
-      <div className="overflow-x-hidden">
+      <div>
         <PhotoHero image={event.heroImage}>
           <Text variant="h1" className="font-bold tracking-tight">
             {event.h1}

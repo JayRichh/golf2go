@@ -15,7 +15,7 @@ export default function Terms() {
   const pdfSchema = generatePdfSchema(baseUrl);
 
   return (
-    <div className="overflow-x-hidden">
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

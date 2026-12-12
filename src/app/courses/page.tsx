@@ -123,7 +123,7 @@ export default function CoursesPage() {
         }}
       />
       
-    <div className="overflow-x-hidden">
+    <div>
       <PhotoHero image="/3-fun-portable-mini-golf.jpg">
         <Text variant="h1" className="tracking-tight">
           Portable Mini Golf Courses & Mini Putt Solutions

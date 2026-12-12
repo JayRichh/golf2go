@@ -70,7 +70,7 @@ export function LocationLanding({ location }: { location: Location }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
 
-      <div className="overflow-x-hidden">
+      <div>
         <PhotoHero image={location.heroImage}>
           <Text variant="h1" className="font-bold tracking-tight">
             {location.h1}

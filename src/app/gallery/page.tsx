@@ -279,7 +279,7 @@ export default function GalleryPage() {
         }}
       />
       
-        <div className="overflow-x-hidden">
+        <div>
         <PhotoHero image="/3-fun-portable-mini-golf.jpg">
           <Text variant="h1" className="font-bold tracking-tight" itemProp="name">
             Mini Golf &amp; Mini Putt Hire Gallery

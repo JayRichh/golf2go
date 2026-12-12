@@ -135,7 +135,7 @@ export default function MiniGolfHirePricesPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildSchema()) }}
       />
 
-      <div className="overflow-x-hidden">
+      <div>
         <PhotoHero image="/3-fun-portable-mini-golf.jpg">
           <Text variant="h1" className="font-bold tracking-tight">
             {H1}

@@ -36,7 +36,7 @@ export default function AboutPage() {
   const valuesSchema = generateValuesSchema(values);
 
   return (
-    <div className="overflow-x-hidden">
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

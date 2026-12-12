@@ -59,7 +59,7 @@ export default function ContactPage() {
         }}
       />
 
-      <div className="overflow-x-hidden">
+      <div>
         <PhotoHero
           image="/2-parties-and-events-golf2go-portable-miniature-golf.jpg"
           alt="Portable mini golf set up at a party"
