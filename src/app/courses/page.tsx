@@ -159,7 +159,17 @@ export default function CoursesPage() {
                 <h3 className="mt-6 text-2xl font-semibold leading-tight tracking-tight">
                   {course.title}
                 </h3>
+                {/* Same published bands as /mini-golf-hire-prices (bandRange) */}
+                {course.priceRange && (
+                  <p className="mt-2 text-2xl font-bold text-primary">{course.priceRange}</p>
+                )}
                 <p className="mt-3 text-foreground-secondary">{course.description}</p>
+                {course.suitableFor && (
+                  <p className="mt-4 text-foreground-secondary">
+                    <span className="font-semibold text-foreground">Suitable for: </span>
+                    {course.suitableFor.join(", ")}
+                  </p>
+                )}
                 <ul className="mt-6 space-y-3">
                   {course.features.map((feature) => (
                     <li key={feature} className="flex items-center gap-3 text-foreground-secondary">
