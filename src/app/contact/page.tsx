@@ -97,12 +97,12 @@ export default function ContactPage() {
             <ul className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
               {contactInfo.map((item) => (
                 <li key={item.title}>
-                  <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground-secondary">
+                  <h3 className="flex items-center gap-2 text-base font-semibold text-foreground-secondary">
                     <item.icon className="h-4 w-4 text-primary" aria-hidden="true" />
                     {item.title}
                   </h3>
                   <p className="mt-2 break-words text-xl font-bold">{item.details}</p>
-                  <p className="mt-1 text-sm text-foreground-secondary">{item.description}</p>
+                  <p className="mt-1 text-base text-foreground-secondary">{item.description}</p>
                   <a
                     href={item.href}
                     className="mt-3 inline-flex min-h-11 items-center gap-2 font-medium text-primary underline hover:no-underline"

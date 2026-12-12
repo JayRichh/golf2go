@@ -293,7 +293,7 @@ export default function GalleryPage() {
                   title={image.title}
                 />
                 <div className="mt-2 text-center">
-                  <Text variant="sm" className="text-foreground-secondary">
+                  <Text variant="sm" className="text-foreground-secondary text-base">
                     {image.category && <span className="font-medium">{image.category}</span>}
                     {image.eventType && (
                       <>

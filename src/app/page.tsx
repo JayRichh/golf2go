@@ -278,7 +278,7 @@ export default function HomePage() {
                   </Link>
                 </h3>
                 <p className="mt-2 text-foreground-secondary">{area.subtitle}</p>
-                <p className="mt-2 text-sm font-medium">{area.places.join(", ")}</p>
+                <p className="mt-2 text-base font-medium">{area.places.join(", ")}</p>
               </div>
             ))}
           </div>

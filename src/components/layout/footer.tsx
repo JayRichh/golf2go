@@ -107,7 +107,7 @@ export function Footer() {
           </Link>
           <div className="flex flex-col items-center gap-2 text-foreground-secondary sm:items-end">
             <p>© {new Date().getFullYear()} Golf 2 Go. All rights reserved.</p>
-            <p className="text-sm">
+            <p>
               Site by{" "}
               <a
                 href="https://jayrich.dev"
