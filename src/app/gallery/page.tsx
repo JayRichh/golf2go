@@ -55,14 +55,6 @@ const galleryImages: GalleryImage[] = [
     eventType: "Events"
   },
   {
-    id: "5",
-    title: "Golf2Go Brand",
-    src: "/5-cropped-golf2go-logo-1.jpg",
-    alt: "Golf2Go professional branding",
-    category: "Brand",
-    eventType: "Corporate"
-  },
-  {
     id: "6",
     title: "Auckland Forefront Event",
     src: "/6-Forefront-400x400-Auckland-Forefront.jpg",
@@ -284,7 +276,7 @@ export default function GalleryPage() {
         {/* Gallery Grid */}
         <section className="section-y" itemScope itemType="https://schema.org/ImageGallery">
         <Container size="xl">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 sm:gap-6 lg:gap-8">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3 lg:gap-8">
             {galleryImages.map((image, index) => (
               <div
                 key={image.id}
