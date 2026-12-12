@@ -57,7 +57,7 @@ const galleryImages: GalleryImage[] = [
   {
     id: "6",
     title: "Portable mini golf, corporate event",
-    src: "/6-Forefront-400x400-Auckland-Forefront.jpg",
+    src: "/6-portable-mini-golf-corporate-event.jpg",
     alt: "Portable mini golf, corporate event",
     category: "Events",
     eventType: "Corporate"

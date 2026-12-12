@@ -57,7 +57,6 @@ const routes: Route[] = [
       absUrl('/2-parties-and-events-golf2go-portable-miniature-golf.jpg'),
       absUrl('/3-fun-portable-mini-golf.jpg'),
       absUrl('/4-portable-miniature-golf.jpg'),
-      absUrl('/7-portable-miniature-golf.jpg'),
       absUrl('/8-work-function-fun-portable-mini-golf.jpg'),
       absUrl('/9-portable-mini-putt.jpg'),
       absUrl('/17-golf2go-portable-miniature-golf-close-up.jpg')
@@ -66,7 +65,7 @@ const routes: Route[] = [
   {
     path: '/about',
     imgs: [
-      absUrl('/6-Forefront-400x400-Auckland-Forefront.jpg'),
+      absUrl('/6-portable-mini-golf-corporate-event.jpg'),
       absUrl('/5-cropped-golf2go-logo-1.jpg')
     ]
   },
