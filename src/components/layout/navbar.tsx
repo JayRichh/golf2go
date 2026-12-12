@@ -38,14 +38,14 @@ export function Navbar() {
                 />
               </div>
             </Link>
-            <div className="hidden sm:flex sm:gap-2">
+            <div className="hidden md:flex md:gap-2">
               {navigation.map((item) => {
                 const isActive = pathname === item.href;
                 return (
                   <Link
                     key={item.name}
                     href={item.href}
-                    className={`group relative inline-flex items-center px-2 py-2 text-sm md:px-3 md:text-base font-medium transition-colors ${
+                    className={`group relative inline-flex items-center px-3 py-2 text-base font-medium transition-colors ${
                       isActive 
                         ? "text-primary" 
                         : "text-foreground-secondary hover:text-primary"
@@ -96,7 +96,7 @@ export function Navbar() {
 
             <button
               type="button"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-md text-foreground-secondary transition-colors hover:bg-background-secondary hover:text-primary sm:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-md text-foreground-secondary transition-colors hover:bg-background-secondary hover:text-primary md:hidden"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-menu"
@@ -138,7 +138,7 @@ export function Navbar() {
 
         <div
           id="mobile-menu"
-          className={`transform overflow-hidden transition-all duration-300 ease-in-out sm:hidden ${
+          className={`transform overflow-hidden transition-all duration-300 ease-in-out md:hidden ${
             isMobileMenuOpen ? "max-h-96" : "max-h-0"
           }`}
           {...(!isMobileMenuOpen ? ({ inert: "" } as Record<string, unknown>) : {})}
