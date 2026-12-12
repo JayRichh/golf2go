@@ -49,7 +49,7 @@ export function ImagePreview({ src, alt, title, loading = "lazy" }: ImagePreview
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
         ariaLabel={`Image preview: ${title}`}
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[95vw] max-w-7xl p-0 overflow-hidden"
+        className="w-[95vw] max-w-7xl p-0 overflow-hidden"
       >
         <div className="relative aspect-[4/3] max-h-[85vh] w-full">
           <Image src={src} alt={alt} fill className="object-contain" sizes="95vw" priority />
