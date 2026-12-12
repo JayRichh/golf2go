@@ -89,9 +89,6 @@ export default function Terms() {
 
           {/* Additional Information */}
           <div className="mt-8 space-y-4 text-center">
-            <Text variant="sm" className="text-foreground-secondary">
-              Last Updated: January 2025 • Version: 2025-26
-            </Text>
             <Text variant="sm" className="text-foreground-secondary text-base">
               These terms cover our portable mini golf and mini putt hire, delivery, setup and
               equipment.
