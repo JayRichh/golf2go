@@ -226,7 +226,6 @@ export default function SimpleBookingForm() {
             required
             error={errors.numberOfHoles?.message}
             options={[
-              { value: "", label: "Select number of holes" },
               { value: "1", label: "1 Hole" },
               { value: "2", label: "2 Holes" },
               { value: "3", label: "3 Holes" },
