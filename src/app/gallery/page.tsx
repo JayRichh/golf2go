@@ -277,7 +277,7 @@ export default function GalleryPage() {
         <section className="section-y" itemScope itemType="https://schema.org/ImageGallery">
         <Container size="xl">
           <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3 lg:gap-8">
-            {galleryImages.map((image, index) => (
+            {galleryImages.map((image) => (
               <div
                 key={image.id}
                 className="w-full"
@@ -291,7 +291,6 @@ export default function GalleryPage() {
                   src={image.src}
                   alt={image.alt}
                   title={image.title}
-                  loading={index < 2 ? "eager" : "lazy"}
                 />
                 <div className="mt-2 text-center">
                   <Text variant="sm" className="text-foreground-secondary">
