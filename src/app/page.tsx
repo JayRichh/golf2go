@@ -306,7 +306,7 @@ export default function HomePage() {
               ))}
             </ul>
             <Text variant="lg" className="mx-auto mt-8 max-w-3xl text-foreground-secondary">
-              We also specialise in indoor mini golf — perfect for venues and conferences. Browse our{" "}
+              We also specialise in indoor mini golf â€” perfect for venues and conferences. Browse our{" "}
               <Link href="/gallery" className="text-primary underline hover:no-underline">
                 event gallery
               </Link>{" "}
