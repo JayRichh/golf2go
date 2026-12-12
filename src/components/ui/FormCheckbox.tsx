@@ -32,13 +32,13 @@ export function FormCheckbox({ checked, onChange, label, description, error, req
             {label}
             {required && <span className="text-error"> *</span>}
           </span>
-          <Text variant="sm" className="text-foreground-secondary">
+          <Text variant="sm" className="text-foreground-secondary text-base">
             {description}
           </Text>
         </div>
       </label>
       {error && (
-        <Text variant="sm" className="text-error">
+        <Text variant="sm" className="text-error text-base">
           {error}
         </Text>
       )}

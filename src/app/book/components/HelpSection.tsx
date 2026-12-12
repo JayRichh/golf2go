@@ -7,7 +7,7 @@ export function HelpSection() {
   return (
     <div className="border-t border-border pt-8 xl:border-t-0 xl:pt-0">
       <h2 className="text-xl font-semibold">Need Help?</h2>
-      <Text variant="sm" className="mt-2 block text-foreground-secondary">
+      <Text variant="sm" className="mt-2 block text-foreground-secondary text-base">
         Have questions about our services or the booking process? We&apos;re here to help!
       </Text>
 
@@ -17,15 +17,15 @@ export function HelpSection() {
       >
         <Phone className="h-5 w-5" aria-hidden="true" />
         <span>
-          <span className="block text-sm font-medium text-foreground">Call Us</span>
+          <span className="block text-base font-medium text-foreground">Call Us</span>
           <span className="block text-2xl font-bold">{PHONE}</span>
         </span>
       </a>
 
-      <Text variant="sm" className="mt-8 block font-medium text-foreground">
+      <Text variant="sm" className="mt-8 block font-medium text-foreground text-base">
         Operating Hours
       </Text>
-      <Text variant="sm" className="mt-2 block font-medium">
+      <Text variant="sm" className="mt-2 block font-medium text-base">
         {HOURS.label}
       </Text>
 

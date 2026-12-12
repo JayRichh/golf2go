@@ -143,7 +143,7 @@ export default function SimpleBookingForm() {
       {/* Contact Information Section */}
       <fieldset className="min-w-0 space-y-6">
         <legend className="text-2xl font-semibold">Contact Information</legend>
-        <Text variant="sm" className="block text-foreground-secondary">Your details for booking confirmation</Text>
+        <Text variant="sm" className="block text-foreground-secondary text-base">Your details for booking confirmation</Text>
 
         <div className="grid gap-6 lg:grid-cols-2">
           <FormField
@@ -189,7 +189,7 @@ export default function SimpleBookingForm() {
       {/* Event Details Section */}
       <fieldset className="min-w-0 space-y-6">
         <legend className="text-2xl font-semibold">Event Details</legend>
-        <Text variant="sm" className="block text-foreground-secondary">Tell us about your event requirements</Text>
+        <Text variant="sm" className="block text-foreground-secondary text-base">Tell us about your event requirements</Text>
 
         <div className="grid gap-6 lg:grid-cols-2">
           <FormField
@@ -253,12 +253,12 @@ export default function SimpleBookingForm() {
             <p className="flex flex-wrap items-baseline gap-x-2">
               <span className="font-semibold">Estimated Price</span>
               <span className="text-xl font-bold text-primary">${price.toFixed(2)}</span>
-              <span className="text-sm text-foreground-secondary">NZD excl. GST</span>
-              <span className="text-sm text-foreground-secondary">
+              <span className="text-base text-foreground-secondary">NZD excl. GST</span>
+              <span className="text-base text-foreground-secondary">
                 ({formData.numberOfHoles} hole{parseInt(formData.numberOfHoles)>1?'s':''} for {days} day{days>1?'s':''})
               </span>
             </p>
-            <ul className="mt-1 text-sm text-foreground-secondary">
+            <ul className="mt-1 text-base text-foreground-secondary">
               <li>Delivery and setup costs quoted separately</li>
               <li>Final pricing confirmed upon booking</li>
             </ul>
@@ -297,7 +297,7 @@ export default function SimpleBookingForm() {
         {error && (
           <div role="alert" aria-live="assertive" className="rounded-md bg-error/10 p-4 text-error">
             <Text variant="base" className="font-semibold">Something went wrong</Text>
-            <Text variant="sm" className="block">
+            <Text variant="sm" className="block text-base">
               {error} Please try again or call{" "}
               <a href={PHONE_HREF} className="font-semibold underline hover:no-underline">
                 {PHONE}
@@ -326,7 +326,7 @@ export default function SimpleBookingForm() {
               "Submit Booking Request"
             )}
           </button>
-          <Text variant="sm" className="mt-3 block text-foreground-secondary">
+          <Text variant="sm" className="mt-3 block text-foreground-secondary text-base">
             By submitting this form, you'll receive a detailed quote within 24 hours.
           </Text>
         </div>

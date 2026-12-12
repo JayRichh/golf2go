@@ -31,7 +31,7 @@ export default function BookPage() {
               <Text variant="lg" className="mt-3 text-foreground-secondary">
                 Fill out the form below and we&apos;ll get back to you with a free quote
               </Text>
-              <Text variant="sm" className="mt-2 block text-foreground-secondary">
+              <Text variant="sm" className="mt-2 block text-foreground-secondary text-base">
                 <strong className="font-semibold text-foreground">Quick Tips:</strong> The more
                 details you provide, the better we can tailor our service to your event. All fields
                 marked with * are required.
