@@ -1,14 +1,10 @@
-"use client";
-
 import { ArrowRight, Phone } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 
 import { PHONE, PHONE_HREF } from "~/lib/site";
 
-/** Call and quote buttons fixed to the bottom of small screens. Not on /book, where the form is the quote. */
+/** Call and quote buttons fixed to the bottom of small screens. */
 export function MobileActionBar() {
-  if (usePathname() === "/book") return null;
   return (
     <>
       {/* Spacer so the fixed bar never covers the end of the footer */}

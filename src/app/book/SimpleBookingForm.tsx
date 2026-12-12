@@ -21,7 +21,7 @@ const optionalCount = z
 
 // Simplified validation schema - NO reCAPTCHA
 const validationSchema = z.object({
-  contactPerson: z.string().min(1, "Contact person is required"),
+  contactPerson: z.string().min(2, "Contact person is required"),
   mobilePhone: z.string().regex(/^[0-9+\s()-]{8,}$/, "Please enter a valid phone number"),
   email: z.string().email("Please enter a valid email address"),
   companyName: z.string().optional(),
