@@ -93,7 +93,7 @@ export default function AboutPage() {
       </section>
 
       {/* Values Section */}
-      <section className="bg-background-secondary py-16 md:py-24" itemScope itemType="https://schema.org/ItemList">
+      <section className="bg-background-secondary section-y" itemScope itemType="https://schema.org/ItemList">
         <Container size="xl">
           <div className="text-center">
             <Text variant="h2">

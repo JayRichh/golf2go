@@ -198,7 +198,7 @@ export default function HomePage() {
       </PhotoHero>
 
       {/* Services Section */}
-      <section className="py-16 md:py-24">
+      <section className="section-y">
         <Container size="xl">
           <div className="text-center">
             <Text variant="h2" className="font-bold tracking-tight">
@@ -257,7 +257,7 @@ export default function HomePage() {
       </section>
 
       {/* Features Section */}
-      <section className="bg-background-secondary py-16 md:py-24">
+      <section className="bg-background-secondary section-y">
         <Container size="xl">
           <div className="text-center">
             <Text variant="h2" className="font-bold tracking-tight">
@@ -280,7 +280,7 @@ export default function HomePage() {
       </section>
 
       {/* Service Areas Section - Moved higher for better SEO */}
-      <section className="py-16 md:py-24">
+      <section className="section-y">
         <Container size="xl">
           <div className="text-center">
             <Text variant="h2" className="font-bold tracking-tight">

@@ -134,7 +134,7 @@ export default function CoursesPage() {
       </PhotoHero>
 
       {/* Main Course Options */}
-      <section className="py-16 md:py-24">
+      <section className="section-y">
         <Container size="xl">
           <div className="mb-12 text-center">
             <Text variant="h2" className="font-bold tracking-tight">
@@ -179,7 +179,7 @@ export default function CoursesPage() {
       </section>
 
       {/* Course Types Grid */}
-      <section className="bg-background-secondary py-16 md:py-24" itemScope itemType="https://schema.org/ItemList">
+      <section className="bg-background-secondary section-y" itemScope itemType="https://schema.org/ItemList">
         <Container size="xl">
           <div className="mb-12 text-center">
             <Text variant="h2" className="font-bold tracking-tight">

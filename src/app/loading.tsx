@@ -1,3 +1,5 @@
+import { Loader2 } from "lucide-react";
+
 import { Container } from "~/components/ui/Container";
 
 export default function Loading() {
@@ -7,14 +9,10 @@ export default function Loading() {
         size="lg"
         className="flex min-h-[50vh] flex-col items-center justify-center text-center"
       >
-        <div className="relative">
-          <div className="h-16 w-16 animate-pulse rounded-full bg-primary/20">
-            <div className="absolute inset-0 flex items-center justify-center">
-              <span className="text-2xl text-primary">⛳</span>
-            </div>
-          </div>
+        <div role="status" className="flex flex-col items-center">
+          <Loader2 className="h-10 w-10 text-primary motion-safe:animate-spin" aria-hidden="true" />
+          <p className="mt-6 text-lg font-medium text-foreground">Loading the page…</p>
         </div>
-        <p className="mt-6 animate-pulse text-lg font-medium text-foreground">Loading...</p>
       </Container>
     </div>
   );

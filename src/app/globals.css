@@ -9,6 +9,7 @@
     --foreground-secondary: #333333;
     --primary: #008000; /* Golf green */
     --primary-foreground: #ffffff;
+    --primary-hover: #006400;
     --border: #e0e0e0;
     --radius: 0.375rem;
   }
@@ -28,6 +29,11 @@
 }
 
 @layer components {
+  /* Vertical rhythm for full-width page sections */
+  .section-y {
+    @apply py-16 md:py-24;
+  }
+
   .section-pattern {
     @apply relative mx-auto w-full px-4 sm:px-6 lg:px-8;
     @apply before:absolute before:inset-0 before:bg-[url('/pattern.svg')] before:bg-repeat before:opacity-5;
@@ -38,7 +44,7 @@
   }
 
   .btn-primary {
-    @apply btn bg-primary text-primary-foreground hover:bg-green-dark focus:ring-green-dark;
+    @apply btn bg-primary text-primary-foreground hover:bg-primary-hover focus:ring-primary-hover;
   }
 
   .btn-secondary {
@@ -72,11 +78,6 @@
 
   .label {
     @apply mb-1 block text-sm font-medium text-foreground;
-  }
-
-  /* Improve contrast for secondary text on light backgrounds */
-  .text-foreground-secondary {
-    @apply text-gray-600;
   }
 
   /* Improve contrast for secondary text on colored backgrounds */

@@ -84,11 +84,11 @@ export default function ContactPage() {
         </PhotoHero>
 
         {/* Contact details */}
-        <section className="py-16 md:py-24">
+        <section className="section-y">
           <Container size="xl">
             <div className="mb-12 text-center">
               <Text variant="h2">Get In Touch</Text>
-              <Text variant="lg" className="mx-auto mt-4 max-w-2xl text-foreground-secondary">
+              <Text variant="lg" className="mx-auto mt-4 max-w-2xl text-balance text-foreground-secondary">
                 Tell us your date, venue and how many holes you would like. Hire starts from{" "}
                 {`$${FROM_PRICE}`}.
               </Text>
@@ -117,7 +117,7 @@ export default function ContactPage() {
         </section>
 
         {/* Areas */}
-        <section id="service-areas" className="bg-background-secondary py-16 md:py-24">
+        <section id="service-areas" className="bg-background-secondary section-y">
           <Container size="xl">
             <div className="mx-auto max-w-3xl text-center">
               <Text variant="h2">Areas We Cover</Text>
@@ -146,7 +146,7 @@ export default function ContactPage() {
         </section>
 
         {/* Quote */}
-        <section id="contact-form" className="py-16 md:py-24">
+        <section id="contact-form" className="section-y">
           <Container size="xl">
             <div className="mx-auto max-w-3xl text-center">
               <Text variant="h2">Get a Free Quote</Text>
