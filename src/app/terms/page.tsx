@@ -68,16 +68,16 @@ export default function Terms() {
               <a
                 href="/TERMS%20AND%20CONDITIONS%20OF%20HIRE%202025-26.pdf"
                 download
-                className="flex items-center gap-2 px-4 py-2 rounded-md hover:bg-foreground transition-colors"
+                className="flex min-h-11 items-center gap-2 px-4 py-2 rounded-md underline hover:bg-foreground transition-colors md:no-underline"
                 itemProp="downloadUrl"
               >
-                <Download className="w-5 h-5" />
-                <span className="text-sm font-medium">Download Terms Document</span>
+                <Download className="w-5 h-5" aria-hidden="true" />
+                <span className="text-base font-medium">Download Terms Document</span>
               </a>
             </div>
 
-            {/* PDF Viewer */}
-            <div className="bg-foreground-secondary w-full">
+            {/* PDF Viewer: from md only. Phones get the download link above, since mobile browsers render an embedded PDF poorly. */}
+            <div className="hidden bg-foreground-secondary w-full md:block">
               <iframe
                 src="/TERMS%20AND%20CONDITIONS%20OF%20HIRE%202025-26.pdf"
                 className="w-full h-[calc(100vh-300px)] border-0"
