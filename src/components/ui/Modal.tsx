@@ -82,7 +82,7 @@ export function Modal({ isOpen, onClose, title, ariaLabel, children, className }
                 type="button"
                 onClick={onClose}
                 aria-label="Close dialog"
-                className="absolute right-3 top-3 z-10 rounded-full bg-background p-2 text-foreground-secondary transition-colors hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                className="absolute right-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-background text-foreground-secondary transition-colors hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
               >
                 <span aria-hidden="true">✕</span>
               </button>
