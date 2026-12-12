@@ -216,7 +216,7 @@ export default function CoursesPage() {
                   <Text variant="lg" className="font-semibold" itemProp="name">
                     {type.name}
                   </Text>
-                  <Text variant="sm" className="block font-medium text-primary">
+                  <Text variant="sm" className="block font-medium text-primary text-base">
                     Dimensions: {type.dimensions}
                   </Text>
                   <Text variant="base" className="mt-1 text-foreground-secondary" itemProp="description">
