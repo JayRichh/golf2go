@@ -29,7 +29,7 @@ export function HelpSection() {
         {HOURS.label}
       </Text>
 
-      <Text variant="xs" className="mt-4 block text-foreground-secondary">
+      <Text variant="xs" className="mt-4 block text-foreground-secondary text-base">
         We typically respond to inquiries within 24 hours during business hours
       </Text>
     </div>
