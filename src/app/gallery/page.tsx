@@ -308,7 +308,6 @@ export default function GalleryPage() {
                   alt={image.alt}
                   title={image.title}
                   loading={index < 2 ? "eager" : "lazy"}
-                  priority={index < 1}
                 />
                 <div className="mt-2 text-center">
                   <Text variant="sm" className="text-foreground-secondary">

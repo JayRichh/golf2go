@@ -12,10 +12,9 @@ interface ImagePreviewProps {
   alt: string;
   title: string;
   loading?: "lazy" | "eager";
-  priority?: boolean;
 }
 
-export function ImagePreview({ src, alt, title, loading = "lazy", priority = false }: ImagePreviewProps) {
+export function ImagePreview({ src, alt, title, loading = "lazy" }: ImagePreviewProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -33,7 +32,6 @@ export function ImagePreview({ src, alt, title, loading = "lazy", priority = fal
           className="object-cover object-center transition group-hover:scale-105"
           sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
           loading={loading}
-          priority={priority}
         />
         {/* Caption shows on hover, on keyboard focus, and always on touch screens (no hover there) */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100">

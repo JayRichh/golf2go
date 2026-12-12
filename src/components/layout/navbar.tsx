@@ -46,7 +46,6 @@ export function Navbar() {
                   alt="Golf 2 Go"
                   fill
                   className="object-contain"
-                  priority
                   sizes="(min-width: 640px) 120px, 80px"
                 />
               </div>
