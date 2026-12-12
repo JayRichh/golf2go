@@ -89,7 +89,7 @@ export function Footer() {
                 <li key={item.name} className="flex min-h-11 items-center gap-2">
                   <item.icon className="h-4 w-4 flex-shrink-0 text-primary" aria-hidden="true" />
                   {item.href ? (
-                    <a href={item.href} className={`inline-flex min-h-11 items-center break-all ${linkClass}`}>
+                    <a href={item.href} className={`inline-flex min-h-11 items-center break-words ${linkClass}`}>
                       {item.value}
                     </a>
                   ) : (
