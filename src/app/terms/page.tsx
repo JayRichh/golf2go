@@ -98,7 +98,7 @@ export default function Terms() {
             </Text>
             <Text variant="sm" className="text-foreground-secondary">
               For questions about our terms or to make a booking, please{" "}
-              <a href="/book" className="text-primary hover:underline">
+              <a href="/book" className="text-primary underline hover:no-underline">
                 get a hire quote
               </a>
               .

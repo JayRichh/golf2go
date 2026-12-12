@@ -111,7 +111,7 @@ export function Footer() {
               Site by{" "}
               <a
                 href="https://jayrich.dev"
-                className="text-primary hover:underline"
+                className="text-primary underline hover:no-underline"
                 target="_blank"
                 rel="noopener noreferrer"
               >
