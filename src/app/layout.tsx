@@ -14,7 +14,7 @@ import "./globals.css";
 const geist = localFont({
   src: [
     {
-      path: "./fonts/GeistVF.woff",
+      path: "./fonts/GeistVF.woff2",
       weight: "300 700",
       style: "normal",
     },
