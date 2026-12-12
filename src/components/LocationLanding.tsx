@@ -155,7 +155,7 @@ export function LocationLanding({ location }: { location: Location }) {
               </div>
               <div className="mt-8">
                 <Link href="/book" className="btn-primary inline-flex items-center gap-2">
-                  <Text variant="base">Get a {location.name} Hire Quote</Text>
+                  <span>Get a {location.name} Hire Quote</span>
                   <ArrowRight className="h-5 w-5" />
                 </Link>
               </div>

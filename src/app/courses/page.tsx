@@ -179,7 +179,7 @@ export default function CoursesPage() {
                   ))}
                 </ul>
                 <Link href="/book" className="btn-primary mt-8 inline-flex items-center gap-2">
-                  <Text variant="base">Get a Hire Quote</Text>
+                  <span>Get a Hire Quote</span>
                   <ArrowRight className="h-5 w-5" />
                 </Link>
               </div>

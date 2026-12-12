@@ -127,7 +127,7 @@ export function EventLanding({ event }: { event: EventType }) {
               ))}
               <div>
                 <Link href="/book" className="btn-primary inline-flex items-center gap-2">
-                  <Text variant="base">Get a Quote for Your Event</Text>
+                  <span>Get a Quote for Your Event</span>
                   <ArrowRight className="h-5 w-5" />
                 </Link>
               </div>

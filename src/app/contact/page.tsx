@@ -73,12 +73,12 @@ export default function ContactPage() {
           </Text>
           <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <Link href="/book" className="btn-primary inline-flex items-center gap-2 px-8 py-3">
-              <Text variant="lg">Get a Hire Quote</Text>
+              <span className="text-lg">Get a Hire Quote</span>
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </Link>
             <a href={PHONE_HREF} className="btn-outline-inverse inline-flex items-center gap-2 px-8 py-3">
               <Phone className="h-5 w-5" aria-hidden="true" />
-              <Text variant="lg">Call {PHONE}</Text>
+              <span className="text-lg">Call {PHONE}</span>
             </a>
           </div>
         </PhotoHero>

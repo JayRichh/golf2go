@@ -220,7 +220,7 @@ export default function HomePage() {
           </div>
           <div className="mt-12 text-center">
             <Link href="/book" className="btn-primary inline-flex items-center justify-center gap-2 px-8 py-3">
-              <Text variant="lg">Get a Hire Quote</Text>
+              <span className="text-lg">Get a Hire Quote</span>
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </Link>
             <Text variant="lg" className="mx-auto mt-8 max-w-2xl text-foreground-secondary">
@@ -319,7 +319,7 @@ export default function HomePage() {
             </Text>
             <div className="mt-8">
               <Link href="/book" className="btn-primary inline-flex items-center gap-2">
-                <Text variant="base">Get a Quote for Your Area</Text>
+                <span>Get a Quote for Your Area</span>
                 <ArrowRight className="h-5 w-5" />
               </Link>
             </div>
@@ -351,7 +351,7 @@ export default function HomePage() {
               </div>
               <div className="mt-8">
                 <Link href="/book" className="btn-primary inline-flex items-center gap-2">
-                  <Text variant="base">Get a Hire Quote</Text>
+                  <span>Get a Hire Quote</span>
                   <ArrowRight className="h-5 w-5" />
                 </Link>
               </div>
