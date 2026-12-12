@@ -72,8 +72,8 @@ export function Modal({ isOpen, onClose, title, ariaLabel, children, className }
               {...(title ? { "aria-labelledby": "modal-title" } : {})}
               tabIndex={-1}
               className={cn(
-                "bg-background/95 backdrop-blur-md",
-                "rounded-xl shadow-xl border-2 border-border/50",
+                "bg-background",
+                "rounded-xl shadow-xl border-2 border-border",
                 "w-full max-w-lg p-6 focus:outline-none",
                 className
               )}
@@ -82,12 +82,12 @@ export function Modal({ isOpen, onClose, title, ariaLabel, children, className }
                 type="button"
                 onClick={onClose}
                 aria-label="Close dialog"
-                className="absolute right-3 top-3 z-10 rounded-full bg-background/80 p-2 text-foreground/70 transition-colors hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                className="absolute right-3 top-3 z-10 rounded-full bg-background p-2 text-foreground-secondary transition-colors hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
               >
                 <span aria-hidden="true">✕</span>
               </button>
               {title && (
-                <div className="flex items-center justify-between mb-4 pb-4 border-b border-border/50">
+                <div className="flex items-center justify-between mb-4 pb-4 border-b border-border">
                   <h2 id="modal-title" className="text-xl font-semibold">
                     {title}
                   </h2>
