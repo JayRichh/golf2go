@@ -1,7 +1,6 @@
 "use client";
 
 import { useId } from "react";
-import { useId } from "react";
 import { Text } from "./Text";
 
 interface FormCheckboxProps {
