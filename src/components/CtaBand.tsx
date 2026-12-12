@@ -16,7 +16,7 @@ export function CtaBand({
   withContact?: boolean;
 }) {
   return (
-    <section className="bg-primary py-20 text-primary-foreground md:py-24">
+    <section className="bg-primary text-primary-foreground section-y">
       <Container size="xl" className="text-center">
         <Text variant="h2" className="font-bold tracking-tight">
           {title}

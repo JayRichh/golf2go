@@ -1,9 +1,10 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 
 import { Container } from "~/components/ui/Container";
 import { PRICES_PATH, eventTypes } from "~/lib/event-types";
 import { locations } from "~/lib/locations";
+import { EMAIL, HOURS, PHONE, PHONE_HREF } from "~/lib/site";
 
 const navigation = {
   company: [
@@ -23,8 +24,9 @@ const navigation = {
     { name: "Hire Prices", href: `/${PRICES_PATH}` },
   ],
   contact: [
-    { name: "Email", value: "admin@golf2go.co.nz", href: "mailto:admin@golf2go.co.nz", icon: Mail },
-    { name: "Phone", value: "021 849931", href: "tel:021849931", icon: Phone },
+    { name: "Email", value: EMAIL, href: `mailto:${EMAIL}`, icon: Mail },
+    { name: "Phone", value: PHONE, href: PHONE_HREF, icon: Phone },
+    { name: "Hours", value: HOURS.label, href: undefined, icon: Clock },
     { name: "Location", value: "Palmerston North, New Zealand", href: undefined, icon: MapPin },
   ],
 };

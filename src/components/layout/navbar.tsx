@@ -18,7 +18,7 @@ export function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-border bg-white shadow-sm">
+    <nav className="sticky top-0 z-50 border-b border-border bg-background shadow-sm">
       <Container size="xl" className="px-3 sm:px-3 md:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center gap-4 md:gap-8">
@@ -45,10 +45,10 @@ export function Navbar() {
                   <Link
                     key={item.name}
                     href={item.href}
-                    className={`group relative inline-flex items-center px-2 py-2 text-[15px] md:px-3 font-medium transition-colors ${
+                    className={`group relative inline-flex items-center px-2 py-2 text-sm md:px-3 md:text-base font-medium transition-colors ${
                       isActive 
                         ? "text-primary" 
-                        : "text-gray-700 hover:text-primary"
+                        : "text-foreground-secondary hover:text-primary"
                     }`}
                     aria-current={isActive ? "page" : undefined}
                   >
@@ -67,7 +67,7 @@ export function Navbar() {
             {/* Always visible call link: icon-only 44px target below lg, number from lg up */}
             <a
               href="tel:021849931"
-              className="inline-flex h-11 min-w-11 items-center justify-center gap-1.5 text-[14px] font-medium text-gray-700 transition-colors hover:text-primary md:gap-2 md:text-[15px]"
+              className="inline-flex h-11 min-w-11 items-center justify-center gap-1.5 text-sm font-medium text-foreground-secondary transition-colors hover:text-primary md:gap-2 md:text-base"
               aria-label="Call us at 021 849931"
             >
               <svg
@@ -96,7 +96,7 @@ export function Navbar() {
 
             <button
               type="button"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-md text-gray-700 transition-colors hover:bg-gray-100 hover:text-primary sm:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-md text-foreground-secondary transition-colors hover:bg-background-secondary hover:text-primary sm:hidden"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-menu"
@@ -150,10 +150,10 @@ export function Navbar() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className={`block px-3 py-2.5 text-[15px] font-medium transition-colors ${
+                  className={`block px-3 py-2.5 text-base font-medium transition-colors ${
                     isActive 
-                      ? "bg-green-50 text-primary" 
-                      : "text-gray-700 hover:bg-gray-50 hover:text-primary"
+                      ? "bg-primary-subtle text-primary" 
+                      : "text-foreground-secondary hover:bg-background-secondary hover:text-primary"
                   }`}
                   onClick={() => setIsMobileMenuOpen(false)}
                   aria-current={isActive ? "page" : undefined}

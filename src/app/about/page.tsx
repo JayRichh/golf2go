@@ -54,7 +54,7 @@ export default function AboutPage() {
       </PhotoHero>
 
       {/* Mission Section */}
-      <section className="py-12 md:py-16" itemScope itemType="https://schema.org/Organization">
+      <section className="section-y-sm" itemScope itemType="https://schema.org/Organization">
         <Container size="xl">
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-8">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl">
@@ -93,7 +93,7 @@ export default function AboutPage() {
       </section>
 
       {/* Values Section */}
-      <section className="bg-background-secondary py-16 md:py-24" itemScope itemType="https://schema.org/ItemList">
+      <section className="bg-background-secondary section-y" itemScope itemType="https://schema.org/ItemList">
         <Container size="xl">
           <div className="text-center">
             <Text variant="h2">
@@ -124,7 +124,7 @@ export default function AboutPage() {
       </CtaBand>
 
       {/* SEO Content Section */}
-      <section className="py-12 bg-background">
+      <section className="section-y-sm bg-background">
         <Container size="xl">
           <div className="mx-auto max-w-3xl text-center space-y-4">
             <Text variant="lg" className="text-foreground-secondary">

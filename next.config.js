@@ -23,6 +23,12 @@ const nextConfig = {
           }
         ]
       },
+      // Preview and project hosts must never be indexed; only the www domain is canonical.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: '(?<host>.+)\\.vercel\\.app' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }]
+      },
       { source: '/images/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
       { source: '/_next/image/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
       {

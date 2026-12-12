@@ -1,10 +1,8 @@
 import { AnimatePresence, motion } from "framer-motion";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 import { cn } from "~/utils/cn";
-
-import { Button } from "./Button";
 
 interface ModalProps {
   isOpen: boolean;
@@ -103,55 +101,3 @@ export function Modal({ isOpen, onClose, title, ariaLabel, children, className }
     </AnimatePresence>
   );
 }
-
-// Example usage:
-export function ModalDemo() {
-  const [isOpen, setIsOpen] = useState(false);
-
-  return (
-    <div>
-      <Button onClick={() => setIsOpen(true)}>Open Modal</Button>
-
-      <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} title="Example Modal">
-        <div className="space-y-4">
-          <p className="text-foreground/80">
-            This is an example modal with a backdrop blur effect and smooth animations. Press ESC or
-            click outside to close.
-          </p>
-          <div className="flex justify-end gap-3">
-            <Button variant="outline" onClick={() => setIsOpen(false)}>
-              Cancel
-            </Button>
-            <Button onClick={() => setIsOpen(false)}>Confirm</Button>
-          </div>
-        </div>
-      </Modal>
-    </div>
-  );
-}
-
-// Code preview
-export const modalCode = `// Modal Component Usage
-const [isOpen, setIsOpen] = useState(false);
-
-<Button onClick={() => setIsOpen(true)}>
-  Open Modal
-</Button>
-
-<Modal
-  isOpen={isOpen}
-  onClose={() => setIsOpen(false)}
-  title="Example Modal"
->
-  <div className="space-y-4">
-    <p>Modal content goes here...</p>
-    <div className="flex justify-end gap-3">
-      <Button variant="outline" onClick={() => setIsOpen(false)}>
-        Cancel
-      </Button>
-      <Button onClick={() => setIsOpen(false)}>
-        Confirm
-      </Button>
-    </div>
-  </div>
-</Modal>`;

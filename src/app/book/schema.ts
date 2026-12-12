@@ -1,3 +1,4 @@
+import { aggregateOffer } from '~/lib/prices';
 import { ORG_ID } from '~/lib/site';
 
 export const generateBookingSchema = (baseUrl: string) => ({
@@ -13,44 +14,7 @@ export const generateBookingSchema = (baseUrl: string) => ({
     "@type": "Country",
     "name": "New Zealand"
   },
-  "offers": {
-    "@type": "AggregateOffer",
-    "priceCurrency": "NZD",
-    "availability": "https://schema.org/InStock",
-    "lowPrice": "190",
-    "highPrice": "2500",
-    "offerCount": "4",
-    "offers": [
-      {
-        "@type": "Offer",
-        "name": "1 Hole Hire",
-        "price": "190.00",
-        "priceCurrency": "NZD",
-        "description": "Single hole portable mini golf setup — ideal for the Hole in One Challenge"
-      },
-      {
-        "@type": "Offer",
-        "name": "3 Hole Hire",
-        "price": "338.00",
-        "priceCurrency": "NZD",
-        "description": "3 hole portable mini golf course hire"
-      },
-      {
-        "@type": "Offer",
-        "name": "6 Hole Hire",
-        "price": "455.00",
-        "priceCurrency": "NZD",
-        "description": "6 hole portable mini golf course hire"
-      },
-      {
-        "@type": "Offer",
-        "name": "9 Hole Course Hire",
-        "price": "575.00",
-        "priceCurrency": "NZD",
-        "description": "Full 9 hole portable mini golf course hire"
-      }
-    ]
-  },
+  "offers": aggregateOffer(),
   "potentialAction": {
     "@type": "ReserveAction",
     "target": {

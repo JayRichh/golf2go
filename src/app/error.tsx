@@ -4,9 +4,9 @@ import { AlertTriangle, RefreshCw } from "lucide-react";
 
 import { Container } from "~/components/ui/Container";
 import { Text } from "~/components/ui/Text";
+import { PHONE, PHONE_HREF } from "~/lib/site";
 
 export default function Error({
-  error,
   reset,
 }: {
   error: Error & { digest?: string };
@@ -22,7 +22,11 @@ export default function Error({
         Something went wrong
       </Text>
       <Text variant="base" className="mt-2 text-foreground-secondary">
-        {error.message || "An unexpected error occurred"}
+        This page didn&apos;t load. Please try again or call{" "}
+        <a href={PHONE_HREF} className="font-semibold text-primary underline hover:no-underline">
+          {PHONE}
+        </a>
+        .
       </Text>
       <button onClick={reset} className="btn-primary mt-8 inline-flex items-center gap-2 px-6 py-3">
         <RefreshCw className="h-5 w-5" aria-hidden="true" />

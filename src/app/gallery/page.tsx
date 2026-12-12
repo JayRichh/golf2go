@@ -1,4 +1,5 @@
 
+import { CtaBand } from "~/components/CtaBand";
 import { PhotoHero } from "~/components/PhotoHero";
 import { Container } from "~/components/ui/Container";
 import { ImagePreview } from "~/components/ui/ImagePreview";
@@ -289,7 +290,7 @@ export default function GalleryPage() {
         </PhotoHero>
 
         {/* Gallery Grid */}
-        <section className="py-16 md:py-24" itemScope itemType="https://schema.org/ImageGallery">
+        <section className="section-y" itemScope itemType="https://schema.org/ImageGallery">
         <Container size="xl">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 sm:gap-6 lg:gap-8">
             {galleryImages.map((image, index) => (
@@ -340,6 +341,10 @@ export default function GalleryPage() {
           </div>
           </Container>
         </section>
+
+        <CtaBand title="Ready to Book Your Mini Golf Hire?">
+          Tell us about your event and we&apos;ll send you a free, no-obligation quote.
+        </CtaBand>
       </div>
     </>
   );

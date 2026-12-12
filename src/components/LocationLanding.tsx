@@ -8,6 +8,7 @@ import { RelatedLinks } from "~/components/RelatedLinks";
 import { Container } from "~/components/ui/Container";
 import { Text } from "~/components/ui/Text";
 import type { Location } from "~/lib/locations";
+import { aggregateOffer } from "~/lib/prices";
 import { ORG_ID, SITE_URL, absUrl } from "~/lib/site";
 
 function buildSchema(location: Location) {
@@ -28,14 +29,7 @@ function buildSchema(location: Location) {
       "@type": "AdministrativeArea",
       name: location.areaServed,
     },
-    offers: {
-      "@type": "AggregateOffer",
-      priceCurrency: "NZD",
-      lowPrice: "190",
-      highPrice: "2500",
-      availability: "https://schema.org/InStock",
-      url: absUrl("book"),
-    },
+    offers: aggregateOffer(),
   };
 
   const breadcrumb = {
@@ -88,7 +82,7 @@ export function LocationLanding({ location }: { location: Location }) {
         </PhotoHero>
 
         {/* Areas covered */}
-        <section className="py-16 md:py-20">
+        <section className="section-y">
           <Container size="xl">
             <div className="mx-auto max-w-3xl">
               {restOfIntro && (
@@ -136,7 +130,7 @@ export function LocationLanding({ location }: { location: Location }) {
         )}
 
         {/* What's included */}
-        <section className="bg-background-secondary py-20">
+        <section className="bg-background-secondary section-y">
           <Container size="xl">
             <div className="mx-auto max-w-3xl">
               <Text variant="h2" className="font-bold tracking-tight text-foreground">
@@ -170,7 +164,7 @@ export function LocationLanding({ location }: { location: Location }) {
         </section>
 
         {/* FAQ */}
-        <section className="py-20">
+        <section className="section-y">
           <Container size="xl">
             <div className="mx-auto max-w-3xl">
               <Text variant="h2" className="font-bold tracking-tight text-foreground">

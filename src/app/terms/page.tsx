@@ -58,17 +58,17 @@ export default function Terms() {
       </section>
 
       {/* PDF Viewer Section */}
-      <section className="py-12 md:py-16" itemScope itemType="https://schema.org/DigitalDocument">
+      <section className="section-y-sm" itemScope itemType="https://schema.org/DigitalDocument">
         <meta itemProp="encodingFormat" content="application/pdf" />
         <meta itemProp="inLanguage" content="en-NZ" />
         <Container size="xl">
-          <div className="bg-white rounded-xl shadow-xl overflow-hidden">
+          <div className="bg-background rounded-xl shadow-xl overflow-hidden">
             {/* Controls */}
-            <div className="flex items-center justify-between px-6 py-4 bg-[#1c2834] text-white">
+            <div className="flex items-center justify-between px-6 py-4 bg-foreground-secondary text-primary-foreground">
               <a
                 href="/TERMS%20AND%20CONDITIONS%20OF%20HIRE%202025-26.pdf"
                 download
-                className="flex items-center gap-2 px-4 py-2 rounded-md hover:bg-gray-700 transition-colors"
+                className="flex items-center gap-2 px-4 py-2 rounded-md hover:bg-foreground transition-colors"
                 itemProp="downloadUrl"
               >
                 <Download className="w-5 h-5" />
@@ -77,7 +77,7 @@ export default function Terms() {
             </div>
 
             {/* PDF Viewer */}
-            <div className="bg-[#2a3541] w-full">
+            <div className="bg-foreground-secondary w-full">
               <iframe
                 src="/TERMS%20AND%20CONDITIONS%20OF%20HIRE%202025-26.pdf"
                 className="w-full h-[calc(100vh-300px)] border-0"

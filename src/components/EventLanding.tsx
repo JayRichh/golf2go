@@ -8,6 +8,7 @@ import { RelatedLinks } from "~/components/RelatedLinks";
 import { Container } from "~/components/ui/Container";
 import { Text } from "~/components/ui/Text";
 import type { EventType } from "~/lib/event-types";
+import { aggregateOffer } from "~/lib/prices";
 import { ORG_ID, SITE_URL, absUrl } from "~/lib/site";
 
 function buildSchema(event: EventType) {
@@ -28,14 +29,7 @@ function buildSchema(event: EventType) {
       "@type": "Country",
       name: "New Zealand",
     },
-    offers: {
-      "@type": "AggregateOffer",
-      priceCurrency: "NZD",
-      lowPrice: 190,
-      highPrice: 2500,
-      availability: "https://schema.org/InStock",
-      url: absUrl("book"),
-    },
+    offers: aggregateOffer(),
   };
 
   const breadcrumb = {
@@ -88,7 +82,7 @@ export function EventLanding({ event }: { event: EventType }) {
         </PhotoHero>
 
         {/* Highlights */}
-        <section className="py-16 md:py-20">
+        <section className="section-y">
           <Container size="xl">
             <div className="mx-auto max-w-3xl">
               {restOfIntro && (
@@ -114,7 +108,7 @@ export function EventLanding({ event }: { event: EventType }) {
         </section>
 
         {/* Long-form copy */}
-        <section className="bg-background-secondary py-20">
+        <section className="bg-background-secondary section-y">
           <Container size="xl">
             <div className="mx-auto max-w-3xl space-y-12">
               {event.body.map((section) => (
@@ -142,7 +136,7 @@ export function EventLanding({ event }: { event: EventType }) {
         </section>
 
         {/* FAQ */}
-        <section className="py-20">
+        <section className="section-y">
           <Container size="xl">
             <div className="mx-auto max-w-3xl">
               <Text variant="h2" className="font-bold tracking-tight text-foreground">
