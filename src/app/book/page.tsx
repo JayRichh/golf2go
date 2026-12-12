@@ -15,7 +15,7 @@ export default function BookPage() {
   const formSchema = generateFormSchema(baseUrl);
 
   return (
-    <div className="w-full overflow-x-hidden">
+    <div className="w-full">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
