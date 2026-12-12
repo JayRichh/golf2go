@@ -15,7 +15,7 @@ export default function Terms() {
   const pdfSchema = generatePdfSchema(baseUrl);
 
   return (
-    <div className="overflow-x-hidden">
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -68,16 +68,16 @@ export default function Terms() {
               <a
                 href="/TERMS%20AND%20CONDITIONS%20OF%20HIRE%202025-26.pdf"
                 download
-                className="flex items-center gap-2 px-4 py-2 rounded-md hover:bg-foreground transition-colors"
+                className="flex min-h-11 items-center gap-2 px-4 py-2 rounded-md underline hover:bg-foreground transition-colors md:no-underline"
                 itemProp="downloadUrl"
               >
-                <Download className="w-5 h-5" />
-                <span className="text-sm font-medium">Download Terms Document</span>
+                <Download className="w-5 h-5" aria-hidden="true" />
+                <span className="text-base font-medium">Download Terms Document</span>
               </a>
             </div>
 
-            {/* PDF Viewer */}
-            <div className="bg-foreground-secondary w-full">
+            {/* PDF Viewer: from md only. Phones get the download link above, since mobile browsers render an embedded PDF poorly. */}
+            <div className="hidden bg-foreground-secondary w-full md:block">
               <iframe
                 src="/TERMS%20AND%20CONDITIONS%20OF%20HIRE%202025-26.pdf"
                 className="w-full h-[calc(100vh-300px)] border-0"
@@ -89,16 +89,13 @@ export default function Terms() {
 
           {/* Additional Information */}
           <div className="mt-8 space-y-4 text-center">
-            <Text variant="sm" className="text-foreground-secondary">
-              Last Updated: January 2025 • Version: 2025-26
-            </Text>
-            <Text variant="sm" className="text-foreground-secondary">
+            <Text variant="sm" className="text-foreground-secondary text-base">
               These terms cover our portable mini golf and mini putt hire, delivery, setup and
               equipment.
             </Text>
-            <Text variant="sm" className="text-foreground-secondary">
+            <Text variant="sm" className="text-foreground-secondary text-base">
               For questions about our terms or to make a booking, please{" "}
-              <a href="/book" className="text-primary hover:underline">
+              <a href="/book" className="text-primary underline hover:no-underline">
                 get a hire quote
               </a>
               .

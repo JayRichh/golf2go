@@ -29,7 +29,7 @@ export function CtaBand({
             href="/book"
             className="btn-inverse inline-flex w-full items-center justify-center gap-2 px-8 py-3 sm:w-auto sm:min-w-[200px]"
           >
-            <Text variant="lg">Get a Hire Quote</Text>
+            <span className="text-lg">Get a Hire Quote</span>
             <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </Link>
           {withContact && (
@@ -37,7 +37,7 @@ export function CtaBand({
               href="/contact"
               className="btn-outline-inverse inline-flex w-full items-center justify-center gap-2 px-8 py-3 sm:w-auto sm:min-w-[200px]"
             >
-              <Text variant="lg">Contact Us</Text>
+              <span className="text-lg">Contact Us</span>
             </Link>
           )}
         </div>

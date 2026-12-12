@@ -9,7 +9,7 @@ import { Container } from "~/components/ui/Container";
 import { Text } from "~/components/ui/Text";
 import type { Location } from "~/lib/locations";
 import { aggregateOffer } from "~/lib/prices";
-import { ORG_ID, SITE_URL, absUrl } from "~/lib/site";
+import { ORG_ID, SITE_URL, WHATS_INCLUDED, absUrl } from "~/lib/site";
 
 function buildSchema(location: Location) {
   const url = absUrl(location.path);
@@ -70,7 +70,7 @@ export function LocationLanding({ location }: { location: Location }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
 
-      <div className="overflow-x-hidden">
+      <div>
         <PhotoHero image={location.heroImage}>
           <Text variant="h1" className="font-bold tracking-tight">
             {location.h1}
@@ -137,14 +137,7 @@ export function LocationLanding({ location }: { location: Location }) {
                 Mini Golf Hire in {location.name} — What&apos;s Included
               </Text>
               <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {[
-                  "Full delivery, setup and pack-down",
-                  "Indoor and outdoor courses",
-                  "3, 6 and 9 hole layouts",
-                  "Hole in One Challenge",
-                  "Great for all ages",
-                  "Parties, fundraisers & corporate events",
-                ].map((item) => (
+                {WHATS_INCLUDED.map((item) => (
                   <div key={item} className="flex items-center gap-3">
                     <CheckCircle className="h-5 w-5 flex-shrink-0 text-primary" />
                     <Text variant="base" className="text-foreground-secondary">
@@ -155,7 +148,7 @@ export function LocationLanding({ location }: { location: Location }) {
               </div>
               <div className="mt-8">
                 <Link href="/book" className="btn-primary inline-flex items-center gap-2">
-                  <Text variant="base">Get a {location.name} Hire Quote</Text>
+                  <span>Get a {location.name} Hire Quote</span>
                   <ArrowRight className="h-5 w-5" />
                 </Link>
               </div>

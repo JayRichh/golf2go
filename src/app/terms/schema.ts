@@ -6,8 +6,6 @@ export const generateTermsSchema = (baseUrl: string) => ({
   "@id": `${baseUrl}/terms#document`,
   "name": "Golf 2 Go NZ Terms and Conditions",
   "description": "Terms and conditions for hiring premium portable mini golf courses and corporate entertainment solutions",
-  "version": "2025-26",
-  "datePublished": "2025-01-01",
   "publisher": {
     "@id": ORG_ID
   },
@@ -59,7 +57,6 @@ export const generatePdfSchema = (baseUrl: string) => ({
   "name": "Golf 2 Go NZ Terms and Conditions PDF",
   "encodingFormat": "application/pdf",
   "url": `${baseUrl}/TERMS AND CONDITIONS OF HIRE 2025-26.pdf`,
-  "dateModified": "2025-01-01",
   "publisher": {
     "@id": ORG_ID
   },

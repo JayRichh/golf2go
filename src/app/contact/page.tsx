@@ -59,7 +59,7 @@ export default function ContactPage() {
         }}
       />
 
-      <div className="overflow-x-hidden">
+      <div>
         <PhotoHero
           image="/2-parties-and-events-golf2go-portable-miniature-golf.jpg"
           alt="Portable mini golf set up at a party"
@@ -73,12 +73,12 @@ export default function ContactPage() {
           </Text>
           <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <Link href="/book" className="btn-primary inline-flex items-center gap-2 px-8 py-3">
-              <Text variant="lg">Get a Hire Quote</Text>
+              <span className="text-lg">Get a Hire Quote</span>
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </Link>
             <a href={PHONE_HREF} className="btn-outline-inverse inline-flex items-center gap-2 px-8 py-3">
               <Phone className="h-5 w-5" aria-hidden="true" />
-              <Text variant="lg">Call {PHONE}</Text>
+              <span className="text-lg">Call {PHONE}</span>
             </a>
           </div>
         </PhotoHero>
@@ -97,12 +97,12 @@ export default function ContactPage() {
             <ul className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
               {contactInfo.map((item) => (
                 <li key={item.title}>
-                  <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground-secondary">
+                  <h3 className="flex items-center gap-2 text-base font-semibold text-foreground-secondary">
                     <item.icon className="h-4 w-4 text-primary" aria-hidden="true" />
                     {item.title}
                   </h3>
                   <p className="mt-2 break-words text-xl font-bold">{item.details}</p>
-                  <p className="mt-1 text-sm text-foreground-secondary">{item.description}</p>
+                  <p className="mt-1 text-base text-foreground-secondary">{item.description}</p>
                   <a
                     href={item.href}
                     className="mt-3 inline-flex min-h-11 items-center gap-2 font-medium text-primary underline hover:no-underline"

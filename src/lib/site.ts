@@ -50,3 +50,13 @@ export const imageSize = (url: string): { width: number; height: number } => {
   if (!size) throw new Error(`imageSize: unknown image ${url}`)
   return size
 }
+
+/** The 'What's included' list shown on home and every location page. */
+export const WHATS_INCLUDED = [
+  'Full delivery, setup and pack-down',
+  'Indoor and outdoor courses',
+  '3, 6 and 9 hole layouts',
+  'Hole in One Challenge',
+  'Great for all ages',
+  'Parties, fundraisers & corporate events',
+] as const

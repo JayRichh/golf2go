@@ -38,14 +38,15 @@ export function FormField({
     ...(autoComplete ? { autoComplete } : {}),
     "aria-invalid": error ? true : undefined,
     "aria-describedby": error ? errorId : undefined,
-    className: `form-input w-full rounded-lg border bg-background px-4 py-2 text-foreground placeholder:text-foreground-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary ${
+    "aria-required": required || undefined,
+    className: `form-input w-full rounded-lg border bg-background px-4 py-2 text-base text-foreground placeholder:text-foreground-muted focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary ${
       error ? "border-error" : "border-border"
     }`,
   };
 
   return (
     <div className="space-y-1">
-      <label htmlFor={name} className="block text-sm font-medium text-foreground">
+      <label htmlFor={name} className="block text-base font-medium text-foreground">
         {label}
         {required && (
           <span className="text-error" aria-hidden="true">
@@ -71,7 +72,7 @@ export function FormField({
       )}
 
       {error && (
-        <p id={errorId} className="text-sm text-error">
+        <p id={errorId} className="text-base text-error">
           {error}
         </p>
       )}

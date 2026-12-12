@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle } from "lucide-react";
+import { ArrowRight, CheckCircle, ChevronDown } from "lucide-react";
 
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -12,6 +12,7 @@ import { Text } from "~/components/ui/Text";
 import { PRICES_PATH } from "~/lib/event-types";
 import { locations } from "~/lib/locations";
 import { FROM_PRICE, PRICE_BANDS } from "~/lib/prices";
+import { WHATS_INCLUDED } from "~/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { generateMetadata } = await import('./page/metadata');
@@ -64,15 +65,6 @@ const offers = [
   },
 ];
 
-const benefits = [
-  "Full delivery, setup and pack-down",
-  "Indoor and outdoor courses",
-  "3, 6 and 9 hole layouts",
-  "Hole in One Challenge",
-  "Great for all ages",
-  "Parties, fundraisers & corporate events",
-];
-
 const serviceAreas = [
   {
     title: "Wellington Region",
@@ -114,9 +106,40 @@ const extraAreas = locations.filter(
   (l) => !cardPaths.has(`/${l.path}`) && !cardRegions.has(l.region),
 );
 
+const faqs = [
+  {
+    question: "What is portable mini golf?",
+    answer: "Portable mini golf is a mobile mini putt service that brings complete mini golf courses to your location. Our portable mini golf hire includes delivery, setup, high-quality courses and full equipment for events across New Zealand.",
+  },
+  {
+    question: "Do you serve Wellington?",
+    answer: "Yes, we provide mini golf Wellington hire with full portable mini golf setup across the Wellington region, including Lower Hutt, Upper Hutt and Porirua.",
+  },
+  {
+    question: "Do you serve Palmerston North?",
+    answer: "Absolutely. We offer indoor mini golf Palmerston North and portable mini golf hire throughout the Manawatu region. Palmerston North is our home base.",
+  },
+  {
+    question: "Do you serve New Plymouth?",
+    answer: "Yes, we provide New Plymouth mini golf and portable mini golf hire across Taranaki, perfect for events in New Plymouth, Stratford and Hawera.",
+  },
+  {
+    question: "Do you serve Taranaki?",
+    answer: "Yes, we serve all of Taranaki including New Plymouth, Stratford and Hawera. Our portable mini golf hire covers the entire region with delivery and setup.",
+  },
+  {
+    question: "How much does mini golf hire cost?",
+    answer: `Mini golf hire starts from $${FROM_PRICE} NZD. Pricing depends on course size, hire duration and location. Contact us for a free portable mini golf hire quote for your event.`,
+  },
+  {
+    question: "Do you provide indoor mini golf options?",
+    answer: "Yes, our portable mini golf courses work brilliantly indoors — ideal for venues, conferences and corporate events — with compact designs and full setup.",
+  },
+];
+
 export default function HomePage() {
   return (
-    <div className="overflow-x-hidden">
+    <div>
       {/* FAQ Schema */}
       <script
         type="application/ld+json"
@@ -124,64 +147,11 @@ export default function HomePage() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            mainEntity: [
-              {
-                "@type": "Question",
-                name: "What is portable mini golf?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Portable mini golf is a mobile mini putt service that brings complete mini golf courses to your location. Our portable mini golf hire includes delivery, setup, high-quality courses and full equipment for events across New Zealand."
-                }
-              },
-              {
-                "@type": "Question",
-                name: "Do you serve Wellington?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Yes, we provide mini golf Wellington hire with full portable mini golf setup across the Wellington region, including Lower Hutt, Upper Hutt and Porirua."
-                }
-              },
-              {
-                "@type": "Question",
-                name: "Do you serve Palmerston North?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Absolutely. We offer indoor mini golf Palmerston North and portable mini golf hire throughout the Manawatu region. Palmerston North is our home base."
-                }
-              },
-              {
-                "@type": "Question",
-                name: "Do you serve New Plymouth?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Yes, we provide New Plymouth mini golf and portable mini golf hire across Taranaki, perfect for events in New Plymouth, Stratford and Hawera."
-                }
-              },
-              {
-                "@type": "Question",
-                name: "Do you serve Taranaki?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Yes, we serve all of Taranaki including New Plymouth, Stratford and Hawera. Our portable mini golf hire covers the entire region with delivery and setup."
-                }
-              },
-              {
-                "@type": "Question",
-                name: "How much does mini golf hire cost?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: `Mini golf hire starts from $${FROM_PRICE} NZD. Pricing depends on course size, hire duration and location. Contact us for a free portable mini golf hire quote for your event.`
-                }
-              },
-              {
-                "@type": "Question",
-                name: "Do you provide indoor mini golf options?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Yes, our portable mini golf courses work brilliantly indoors — ideal for venues, conferences and corporate events — with compact designs and full setup."
-                }
-              }
-            ]
+            mainEntity: faqs.map((faq) => ({
+              "@type": "Question",
+              name: faq.question,
+              acceptedAnswer: { "@type": "Answer", text: faq.answer },
+            })),
           })
         }}
       />
@@ -242,7 +212,7 @@ export default function HomePage() {
           </div>
           <div className="mt-12 text-center">
             <Link href="/book" className="btn-primary inline-flex items-center justify-center gap-2 px-8 py-3">
-              <Text variant="lg">Get a Hire Quote</Text>
+              <span className="text-lg">Get a Hire Quote</span>
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </Link>
             <Text variant="lg" className="mx-auto mt-8 max-w-2xl text-foreground-secondary">
@@ -300,40 +270,43 @@ export default function HomePage() {
                   </Link>
                 </h3>
                 <p className="mt-2 text-foreground-secondary">{area.subtitle}</p>
-                <p className="mt-2 text-sm font-medium">{area.places.join(", ")}</p>
+                <p className="mt-2 text-base font-medium">{area.places.join(", ")}</p>
               </div>
             ))}
           </div>
 
           <div className="mt-16 text-center">
             <Text variant="lg" className="mx-auto max-w-3xl text-foreground-secondary">
-              We also travel to{" "}
-              {extraAreas.map((l, i) => (
-                <span key={l.path}>
-                  <Link href={`/${l.path}`} className="text-primary underline hover:no-underline">
+              We also travel to:
+            </Text>
+            <ul className="mt-4 flex flex-wrap justify-center gap-x-6 text-lg">
+              {extraAreas.map((l) => (
+                <li key={l.path}>
+                  <Link href={`/${l.path}`} className="inline-flex min-h-11 items-center text-primary underline hover:no-underline">
                     {l.name}
                   </Link>
-                  {i < extraAreas.length - 2 ? ", " : i === extraAreas.length - 2 ? " and " : ""}
-                </span>
+                </li>
               ))}
-              . Our portable mini golf hire delivers mini putt setups for parties,{" "}
-              <Link href="/mini-golf-birthday-parties" className="text-primary underline hover:no-underline">
-                birthdays
-              </Link>
-              ,{" "}
-              <Link href="/mini-golf-school-galas-fundraisers" className="text-primary underline hover:no-underline">
-                school galas and fundraisers
-              </Link>
-              ,{" "}
-              <Link href="/mini-golf-weddings" className="text-primary underline hover:no-underline">
-                weddings
-              </Link>
-              ,{" "}
-              <Link href="/mini-golf-corporate-events" className="text-primary underline hover:no-underline">
-                corporate events and team building
-              </Link>
-              . We also specialise in indoor mini golf — perfect for venues and conferences. Browse
-              our{" "}
+            </ul>
+            <Text variant="lg" className="mx-auto mt-8 max-w-3xl text-foreground-secondary">
+              Our portable mini golf hire delivers mini putt setups for:
+            </Text>
+            <ul className="mt-4 flex flex-wrap justify-center gap-x-6 text-lg">
+              {[
+                ["/mini-golf-birthday-parties", "Parties and birthdays"],
+                ["/mini-golf-school-galas-fundraisers", "School galas and fundraisers"],
+                ["/mini-golf-weddings", "Weddings"],
+                ["/mini-golf-corporate-events", "Corporate events and team building"],
+              ].map(([href, label]) => (
+                <li key={href}>
+                  <Link href={href} className="inline-flex min-h-11 items-center text-primary underline hover:no-underline">
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Text variant="lg" className="mx-auto mt-8 max-w-3xl text-foreground-secondary">
+              We also specialise in indoor mini golf — perfect for venues and conferences. Browse our{" "}
               <Link href="/gallery" className="text-primary underline hover:no-underline">
                 event gallery
               </Link>{" "}
@@ -341,7 +314,7 @@ export default function HomePage() {
             </Text>
             <div className="mt-8">
               <Link href="/book" className="btn-primary inline-flex items-center gap-2">
-                <Text variant="base">Get a Quote for Your Area</Text>
+                <span>Get a Quote for Your Area</span>
                 <ArrowRight className="h-5 w-5" />
               </Link>
             </div>
@@ -362,7 +335,7 @@ export default function HomePage() {
                 smoothly — indoors or out.
               </Text>
               <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {benefits.map((benefit) => (
+                {WHATS_INCLUDED.map((benefit) => (
                   <div key={benefit} className="flex items-center gap-3">
                     <CheckCircle className="h-5 w-5 flex-shrink-0 text-primary" />
                     <Text variant="base" className="text-foreground-secondary">
@@ -373,7 +346,7 @@ export default function HomePage() {
               </div>
               <div className="mt-8">
                 <Link href="/book" className="btn-primary inline-flex items-center gap-2">
-                  <Text variant="base">Get a Hire Quote</Text>
+                  <span>Get a Hire Quote</span>
                   <ArrowRight className="h-5 w-5" />
                 </Link>
               </div>
@@ -386,6 +359,31 @@ export default function HomePage() {
                 className="h-full w-full object-cover"
                 sizes="(min-width: 1024px) 50vw, 100vw"
               />
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* FAQ: the same seven answers as the FAQPage markup above */}
+      <section className="section-y">
+        <Container size="xl">
+          <div className="mx-auto max-w-3xl">
+            <Text variant="h2" className="text-center font-bold tracking-tight">
+              Mini Golf Hire FAQs
+            </Text>
+            <div className="mt-10 divide-y divide-border border-y border-border">
+              {faqs.map((faq) => (
+                <details key={faq.question} className="group">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+                    {faq.question}
+                    <ChevronDown
+                      className="h-5 w-5 flex-shrink-0 text-primary transition-transform group-open:rotate-180"
+                      aria-hidden="true"
+                    />
+                  </summary>
+                  <p className="pb-5 text-foreground-secondary">{faq.answer}</p>
+                </details>
+              ))}
             </div>
           </div>
         </Container>

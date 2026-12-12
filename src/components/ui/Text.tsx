@@ -21,7 +21,7 @@ type TextVariant =
 interface TextProps extends HTMLAttributes<HTMLDivElement> {
   variant?: TextVariant;
   /** Omit to inherit the parent colour (for example inside a button or a green band). */
-  color?: "default" | "primary" | "secondary" | "success" | "error";
+  color?: "default" | "primary" | "success" | "error";
   weight?: "normal" | "medium" | "semibold" | "bold";
   /** Omit to inherit the parent alignment. */
   align?: "left" | "center" | "right";
@@ -49,7 +49,6 @@ const variantClasses: Record<TextVariant, string> = {
 const colorClasses = {
   default: "text-foreground",
   primary: "text-primary",
-  secondary: "text-muted-foreground",
   success: "text-success",
   error: "text-error",
 };

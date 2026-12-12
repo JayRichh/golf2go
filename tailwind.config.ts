@@ -24,8 +24,8 @@ const config: Config = {
         },
         border: "var(--border)",
         // Hex, not var(): the form panels use opacity modifiers (bg-error/10).
-        error: "#b91c1c",
-        success: "#15803d",
+        error: "#7f1d1d", // 8.34:1 on its own /10 tint, 10.02:1 on white
+        success: "#14532d", // 7.74:1 on its own /10 tint
       },
       fontSize: {
         xs: ["0.75rem", { lineHeight: "1rem" }],

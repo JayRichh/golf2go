@@ -123,7 +123,7 @@ export default function CoursesPage() {
         }}
       />
       
-    <div className="overflow-x-hidden">
+    <div>
       <PhotoHero image="/3-fun-portable-mini-golf.jpg">
         <Text variant="h1" className="tracking-tight">
           Portable Mini Golf Courses & Mini Putt Solutions
@@ -159,7 +159,17 @@ export default function CoursesPage() {
                 <h3 className="mt-6 text-2xl font-semibold leading-tight tracking-tight">
                   {course.title}
                 </h3>
+                {/* Same published bands as /mini-golf-hire-prices (bandRange) */}
+                {course.priceRange && (
+                  <p className="mt-2 text-2xl font-bold text-primary">{course.priceRange}</p>
+                )}
                 <p className="mt-3 text-foreground-secondary">{course.description}</p>
+                {course.suitableFor && (
+                  <p className="mt-4 text-foreground-secondary">
+                    <span className="font-semibold text-foreground">Suitable for: </span>
+                    {course.suitableFor.join(", ")}
+                  </p>
+                )}
                 <ul className="mt-6 space-y-3">
                   {course.features.map((feature) => (
                     <li key={feature} className="flex items-center gap-3 text-foreground-secondary">
@@ -169,7 +179,7 @@ export default function CoursesPage() {
                   ))}
                 </ul>
                 <Link href="/book" className="btn-primary mt-8 inline-flex items-center gap-2">
-                  <Text variant="base">Get a Hire Quote</Text>
+                  <span>Get a Hire Quote</span>
                   <ArrowRight className="h-5 w-5" />
                 </Link>
               </div>
@@ -199,14 +209,14 @@ export default function CoursesPage() {
                     alt={type.name}
                     fill
                     className="object-cover"
-                    sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   />
                 </div>
                 <div className="mt-3">
                   <Text variant="lg" className="font-semibold" itemProp="name">
                     {type.name}
                   </Text>
-                  <Text variant="sm" className="block font-medium text-primary">
+                  <Text variant="sm" className="block font-medium text-primary text-base">
                     Dimensions: {type.dimensions}
                   </Text>
                   <Text variant="base" className="mt-1 text-foreground-secondary" itemProp="description">

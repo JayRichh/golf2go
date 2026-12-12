@@ -271,9 +271,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Footer />
         <MobileActionBar />
 
-        {/* Overlay for mobile menu */}
-        <div id="mobile-menu-overlay" />
-
         <Analytics />
         <TrackClicks />
       </body>
