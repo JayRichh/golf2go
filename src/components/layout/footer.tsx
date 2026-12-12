@@ -102,7 +102,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <Link href="/" className="text-xl font-bold text-primary hover:underline">
+          <Link href="/" className="inline-flex min-h-11 items-center text-xl font-bold text-primary hover:underline">
             Golf 2 Go
           </Link>
           <div className="flex flex-col items-center gap-2 text-foreground-secondary sm:items-end">
