@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle } from "lucide-react";
+import { ArrowRight, CheckCircle, ChevronDown } from "lucide-react";
 
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -114,6 +114,37 @@ const extraAreas = locations.filter(
   (l) => !cardPaths.has(`/${l.path}`) && !cardRegions.has(l.region),
 );
 
+const faqs = [
+  {
+    question: "What is portable mini golf?",
+    answer: "Portable mini golf is a mobile mini putt service that brings complete mini golf courses to your location. Our portable mini golf hire includes delivery, setup, high-quality courses and full equipment for events across New Zealand.",
+  },
+  {
+    question: "Do you serve Wellington?",
+    answer: "Yes, we provide mini golf Wellington hire with full portable mini golf setup across the Wellington region, including Lower Hutt, Upper Hutt and Porirua.",
+  },
+  {
+    question: "Do you serve Palmerston North?",
+    answer: "Absolutely. We offer indoor mini golf Palmerston North and portable mini golf hire throughout the Manawatu region. Palmerston North is our home base.",
+  },
+  {
+    question: "Do you serve New Plymouth?",
+    answer: "Yes, we provide New Plymouth mini golf and portable mini golf hire across Taranaki, perfect for events in New Plymouth, Stratford and Hawera.",
+  },
+  {
+    question: "Do you serve Taranaki?",
+    answer: "Yes, we serve all of Taranaki including New Plymouth, Stratford and Hawera. Our portable mini golf hire covers the entire region with delivery and setup.",
+  },
+  {
+    question: "How much does mini golf hire cost?",
+    answer: `Mini golf hire starts from $${FROM_PRICE} NZD. Pricing depends on course size, hire duration and location. Contact us for a free portable mini golf hire quote for your event.`,
+  },
+  {
+    question: "Do you provide indoor mini golf options?",
+    answer: "Yes, our portable mini golf courses work brilliantly indoors — ideal for venues, conferences and corporate events — with compact designs and full setup.",
+  },
+];
+
 export default function HomePage() {
   return (
     <div>
@@ -124,64 +155,11 @@ export default function HomePage() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            mainEntity: [
-              {
-                "@type": "Question",
-                name: "What is portable mini golf?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Portable mini golf is a mobile mini putt service that brings complete mini golf courses to your location. Our portable mini golf hire includes delivery, setup, high-quality courses and full equipment for events across New Zealand."
-                }
-              },
-              {
-                "@type": "Question",
-                name: "Do you serve Wellington?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Yes, we provide mini golf Wellington hire with full portable mini golf setup across the Wellington region, including Lower Hutt, Upper Hutt and Porirua."
-                }
-              },
-              {
-                "@type": "Question",
-                name: "Do you serve Palmerston North?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Absolutely. We offer indoor mini golf Palmerston North and portable mini golf hire throughout the Manawatu region. Palmerston North is our home base."
-                }
-              },
-              {
-                "@type": "Question",
-                name: "Do you serve New Plymouth?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Yes, we provide New Plymouth mini golf and portable mini golf hire across Taranaki, perfect for events in New Plymouth, Stratford and Hawera."
-                }
-              },
-              {
-                "@type": "Question",
-                name: "Do you serve Taranaki?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Yes, we serve all of Taranaki including New Plymouth, Stratford and Hawera. Our portable mini golf hire covers the entire region with delivery and setup."
-                }
-              },
-              {
-                "@type": "Question",
-                name: "How much does mini golf hire cost?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: `Mini golf hire starts from $${FROM_PRICE} NZD. Pricing depends on course size, hire duration and location. Contact us for a free portable mini golf hire quote for your event.`
-                }
-              },
-              {
-                "@type": "Question",
-                name: "Do you provide indoor mini golf options?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Yes, our portable mini golf courses work brilliantly indoors — ideal for venues, conferences and corporate events — with compact designs and full setup."
-                }
-              }
-            ]
+            mainEntity: faqs.map((faq) => ({
+              "@type": "Question",
+              name: faq.question,
+              acceptedAnswer: { "@type": "Answer", text: faq.answer },
+            })),
           })
         }}
       />
@@ -386,6 +364,31 @@ export default function HomePage() {
                 className="h-full w-full object-cover"
                 sizes="(min-width: 1024px) 50vw, 100vw"
               />
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* FAQ: the same seven answers as the FAQPage markup above */}
+      <section className="section-y">
+        <Container size="xl">
+          <div className="mx-auto max-w-3xl">
+            <Text variant="h2" className="text-center font-bold tracking-tight">
+              Mini Golf Hire FAQs
+            </Text>
+            <div className="mt-10 divide-y divide-border border-y border-border">
+              {faqs.map((faq) => (
+                <details key={faq.question} className="group">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+                    {faq.question}
+                    <ChevronDown
+                      className="h-5 w-5 flex-shrink-0 text-primary transition-transform group-open:rotate-180"
+                      aria-hidden="true"
+                    />
+                  </summary>
+                  <p className="pb-5 text-foreground-secondary">{faq.answer}</p>
+                </details>
+              ))}
             </div>
           </div>
         </Container>
