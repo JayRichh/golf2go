@@ -33,7 +33,12 @@ const BLOCKED_PATTERNS = [
 ]
 
 const gone = () => new Response('Gone', { status: 410, headers: { 'X-Robots-Tag': 'noindex, nofollow' } })
-const notFound = () => new Response(null, { status: 404, headers: { 'X-Robots-Tag': 'noindex, nofollow' } })
+// Unknown paths fall through to the app, which renders not-found.tsx with a 404 status.
+const notFound = () => {
+  const res = NextResponse.next()
+  res.headers.set('X-Robots-Tag', 'noindex, nofollow')
+  return res
+}
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
