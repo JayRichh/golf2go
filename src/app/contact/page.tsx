@@ -1,121 +1,107 @@
-import { ArrowRight, CheckCircle, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 
 import { PhotoHero } from "~/components/PhotoHero";
 import { Container } from "~/components/ui/Container";
 import { Text } from "~/components/ui/Text";
-import { generateContactSchema, generateContactFormSchema } from './schema';
-import { SITE_URL } from '~/lib/site';
-import { metadata } from './metadata';
+import { locations } from "~/lib/locations";
+import { FROM_PRICE } from "~/lib/prices";
+import { EMAIL, HOURS, PHONE, PHONE_HREF, SITE_URL } from "~/lib/site";
+import { metadata } from "./metadata";
+import { generateContactFormSchema, generateContactSchema } from "./schema";
 
-const baseUrl = SITE_URL;
+export { metadata };
 
 const contactInfo = [
   {
     icon: Phone,
     title: "Call Us",
-    details: "021 849931",
-    description: "Available 8am - 8pm, 7 days a week",
-    href: "tel:021849931",
-    action: "Call Now"
+    details: PHONE,
+    description: HOURS.label,
+    href: PHONE_HREF,
+    action: "Call Now",
   },
   {
     icon: Mail,
     title: "Email Us",
-    details: "admin@golf2go.co.nz",
+    details: EMAIL,
     description: "We respond within 24 hours",
-    href: "mailto:admin@golf2go.co.nz",
-    action: "Send Email"
-  },
-  {
-    icon: MapPin,
-    title: "Service Areas",
-    details: "Nationwide Coverage",
-    description: "North & South Island",
-    href: "#service-areas",
-    action: "View Areas"
+    href: `mailto:${EMAIL}`,
+    action: "Send Email",
   },
   {
     icon: Clock,
-    title: "Business Hours",
-    details: "8:00 AM - 8:00 PM",
-    description: "Monday - Sunday",
-    href: "#contact-form",
-    action: "Get Quote"
-  }
+    title: "Hours",
+    details: HOURS.label,
+    description: "Phone or email any day",
+    href: "/book",
+    action: "Get a Quote",
+  },
+  {
+    icon: MapPin,
+    title: "Based In",
+    details: "Palmerston North",
+    description: "We travel to events across New Zealand",
+    href: "#service-areas",
+    action: "Areas We Cover",
+  },
 ];
 
-const serviceAreas = [
-  {
-    region: "Auckland Region",
-    areas: ["Auckland City", "North Shore", "Waitakere", "Manukau", "Franklin"]
-  },
-  {
-    region: "Wellington Region", 
-    areas: ["Wellington City", "Lower Hutt", "Upper Hutt", "Porirua", "Kapiti Coast"]
-  },
-  {
-    region: "Canterbury Region",
-    areas: ["Christchurch", "Selwyn", "Waimakariri", "Banks Peninsula", "Ashburton"]
-  },
-  {
-    region: "Other Major Areas",
-    areas: ["Hamilton", "Tauranga", "Rotorua", "Palmerston North", "Dunedin", "Invercargill"]
-  }
-];
-
-export { metadata };
+const linkClass = "text-primary underline hover:no-underline";
 
 export default function ContactPage() {
-  // Generate schema markup for server-side rendering
-  const contactSchema = generateContactSchema(baseUrl);
-  const contactFormSchema = generateContactFormSchema();
-
   return (
     <>
-      {/* Schema markup */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([contactSchema, contactFormSchema])
+          __html: JSON.stringify([generateContactSchema(SITE_URL), generateContactFormSchema()]),
         }}
       />
-      
+
       <div className="overflow-x-hidden">
         <PhotoHero
           image="/2-parties-and-events-golf2go-portable-miniature-golf.jpg"
-          alt="Contact Golf 2 Go NZ for Professional Corporate Entertainment"
+          alt="Portable mini golf set up at a party"
         >
           <Text variant="h1" className="font-bold tracking-tight">
             Contact Golf 2 Go NZ
           </Text>
           <Text variant="xl" className="mx-auto mt-6 max-w-2xl">
-            New Zealand's leading provider of professional corporate entertainment solutions
+            Portable mini golf and mini putt hire, delivered, set up and packed down. Call us on{" "}
+            {PHONE} or ask for a free quote.
           </Text>
+          <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+            <Link href="/book" className="btn-primary inline-flex items-center gap-2 px-8 py-3">
+              <Text variant="lg">Get a Hire Quote</Text>
+              <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            </Link>
+            <a href={PHONE_HREF} className="btn-outline-inverse inline-flex items-center gap-2 px-8 py-3">
+              <Phone className="h-5 w-5" aria-hidden="true" />
+              <Text variant="lg">Call {PHONE}</Text>
+            </a>
+          </div>
         </PhotoHero>
 
-        {/* Contact Information */}
-        <section className="py-16 md:py-24" itemScope itemType="https://schema.org/ContactPage">
+        {/* Contact details */}
+        <section className="py-16 md:py-24">
           <Container size="xl">
             <div className="mb-12 text-center">
-              <Text variant="h2">
-                Get In Touch
-              </Text>
+              <Text variant="h2">Get In Touch</Text>
               <Text variant="lg" className="mx-auto mt-4 max-w-2xl text-foreground-secondary">
-                Ready to elevate your corporate event? Contact our professional team for premium entertainment solutions.
+                Tell us your date, venue and how many holes you would like. Hire starts from{" "}
+                {`$${FROM_PRICE}`}.
               </Text>
             </div>
 
             <ul className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
               {contactInfo.map((item) => (
-                <li key={item.title} itemScope itemType="https://schema.org/ContactPoint">
-                  <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground-secondary" itemProp="name">
+                <li key={item.title}>
+                  <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground-secondary">
                     <item.icon className="h-4 w-4 text-primary" aria-hidden="true" />
                     {item.title}
                   </h3>
-                  <p className="mt-2 break-words text-xl font-bold" itemProp="value">
-                    {item.details}
-                  </p>
+                  <p className="mt-2 break-words text-xl font-bold">{item.details}</p>
                   <p className="mt-1 text-sm text-foreground-secondary">{item.description}</p>
                   <a
                     href={item.href}
@@ -130,114 +116,55 @@ export default function ContactPage() {
           </Container>
         </section>
 
-        {/* Service Areas */}
+        {/* Areas */}
         <section id="service-areas" className="bg-background-secondary py-16 md:py-24">
           <Container size="xl">
-            <div className="mb-12 text-center">
-              <Text variant="h2">
-                Nationwide Service Coverage
+            <div className="mx-auto max-w-3xl text-center">
+              <Text variant="h2">Areas We Cover</Text>
+              <Text variant="lg" className="mt-4 text-foreground-secondary">
+                We are based in Palmerston North and travel to events across New Zealand. Delivery is
+                priced by distance from Palmerston North.
               </Text>
-              <Text variant="lg" className="mx-auto mt-4 max-w-2xl text-foreground-secondary">
-                We provide professional corporate entertainment solutions across New Zealand
+              <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3 text-lg">
+                {locations.map((l) => (
+                  <li key={l.path}>
+                    <Link href={`/${l.path}`} className={linkClass}>
+                      {l.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Text variant="base" className="mt-8 text-foreground-secondary">
+                Not on the list? Call{" "}
+                <a href={PHONE_HREF} className={linkClass}>
+                  {PHONE}
+                </a>{" "}
+                and we will tell you what delivery to your venue costs.
               </Text>
-            </div>
-
-            <dl className="mx-auto grid max-w-5xl gap-x-12 gap-y-8 md:grid-cols-2">
-              {serviceAreas.map((area) => (
-                <div key={area.region}>
-                  <dt className="text-xl font-semibold">{area.region}</dt>
-                  <dd className="mt-2 text-foreground-secondary">{area.areas.join(", ")}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <div className="mt-12 text-center">
-              <Text variant="base" className="mb-6 text-foreground-secondary">
-                Don't see your area listed? We also service many other locations across New Zealand.
-              </Text>
-              <a
-                href="tel:021849931"
-                className="btn-primary inline-flex items-center gap-2"
-              >
-                <Phone className="h-5 w-5" aria-hidden="true" />
-                Call to Confirm Coverage
-              </a>
             </div>
           </Container>
         </section>
 
-        {/* Quick Contact & Booking CTA */}
+        {/* Quote */}
         <section id="contact-form" className="py-16 md:py-24">
           <Container size="xl">
-            <div className="mx-auto grid max-w-4xl gap-12 lg:grid-cols-2">
-              {/* Quick Contact */}
-              <div>
-                <h3 className="text-2xl font-semibold tracking-tight">Quick Contact</h3>
-                <p className="mt-3 text-foreground-secondary">
-                  Get instant assistance for your corporate event needs
-                </p>
-                <ul className="mt-6 space-y-6">
-                  <li>
-                    <a href="tel:021849931" className="inline-flex items-center gap-3 text-lg font-semibold text-primary underline hover:no-underline">
-                      <Phone className="h-5 w-5" aria-hidden="true" />
-                      Call Now: 021 849931
-                    </a>
-                    <p className="mt-1 pl-8 text-sm text-foreground-secondary">Available 8am - 8pm, 7 days</p>
-                  </li>
-                  <li>
-                    <a href="mailto:admin@golf2go.co.nz" className="inline-flex items-center gap-3 break-all text-lg font-semibold text-primary underline hover:no-underline">
-                      <Mail className="h-5 w-5 flex-shrink-0" aria-hidden="true" />
-                      Email: admin@golf2go.co.nz
-                    </a>
-                    <p className="mt-1 pl-8 text-sm text-foreground-secondary">Response within 24 hours</p>
-                  </li>
-                </ul>
-              </div>
-
-              {/* Booking CTA */}
-              <div>
-                <h3 className="text-2xl font-semibold tracking-tight">Ready to Book?</h3>
-                <p className="mt-3 text-foreground-secondary">
-                  Complete our detailed booking form for a comprehensive quote
-                </p>
-                <ul className="mt-6 space-y-3">
-                  {[
-                    "Instant quote calculation",
-                    "Professional event planning",
-                    "Nationwide delivery & setup",
-                    "Corporate excellence guarantee",
-                  ].map((point) => (
-                    <li key={point} className="flex items-center gap-3">
-                      <CheckCircle className="h-5 w-5 flex-shrink-0 text-primary" aria-hidden="true" />
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-                <Link href="/book" className="btn-primary btn-lg mt-8 inline-flex items-center gap-2">
+            <div className="mx-auto max-w-3xl text-center">
+              <Text variant="h2">Get a Free Quote</Text>
+              <Text variant="lg" className="mt-4 text-foreground-secondary">
+                The booking form asks for your contact details, event date, location and number of
+                holes, and shows an estimated price as you go. Bookings need a minimum of 48 hours
+                notice.
+              </Text>
+              <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+                <Link href="/book" className="btn-primary btn-lg inline-flex items-center gap-2">
                   Complete Booking Form
                   <ArrowRight className="h-5 w-5" aria-hidden="true" />
                 </Link>
+                <a href={`mailto:${EMAIL}`} className="inline-flex min-h-11 items-center gap-2 font-medium text-primary underline hover:no-underline">
+                  <Mail className="h-5 w-5" aria-hidden="true" />
+                  Or email {EMAIL}
+                </a>
               </div>
-            </div>
-          </Container>
-        </section>
-
-        {/* SEO Content Section */}
-        <section className="py-12 bg-background">
-          <Container size="xl">
-            <div className="mx-auto max-w-3xl text-center space-y-4">
-              <Text variant="lg" className="text-foreground-secondary">
-                Contact Golf 2 Go NZ for professional corporate entertainment solutions across New Zealand. 
-                We specialize in premium portable mini golf experiences for business events, team building activities, and executive functions.
-              </Text>
-              <Text variant="base" className="text-foreground-secondary">
-                Our nationwide service coverage includes Auckland, Wellington, Christchurch, Hamilton, Tauranga, and many other locations. 
-                Call 021 849931 or email admin@golf2go.co.nz for immediate assistance with your corporate event planning needs.
-              </Text>
-              <Text variant="base" className="text-foreground-secondary">
-                Available 8am to 8pm, seven days a week, our professional team provides expert consultation, 
-                competitive pricing, and comprehensive event solutions tailored to your business requirements.
-              </Text>
             </div>
           </Container>
         </section>
