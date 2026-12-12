@@ -277,33 +277,36 @@ export default function HomePage() {
 
           <div className="mt-16 text-center">
             <Text variant="lg" className="mx-auto max-w-3xl text-foreground-secondary">
-              We also travel to{" "}
-              {extraAreas.map((l, i) => (
-                <span key={l.path}>
-                  <Link href={`/${l.path}`} className="text-primary underline hover:no-underline">
+              We also travel to:
+            </Text>
+            <ul className="mt-4 flex flex-wrap justify-center gap-x-6 text-lg">
+              {extraAreas.map((l) => (
+                <li key={l.path}>
+                  <Link href={`/${l.path}`} className="inline-flex min-h-11 items-center text-primary underline hover:no-underline">
                     {l.name}
                   </Link>
-                  {i < extraAreas.length - 2 ? ", " : i === extraAreas.length - 2 ? " and " : ""}
-                </span>
+                </li>
               ))}
-              . Our portable mini golf hire delivers mini putt setups for parties,{" "}
-              <Link href="/mini-golf-birthday-parties" className="text-primary underline hover:no-underline">
-                birthdays
-              </Link>
-              ,{" "}
-              <Link href="/mini-golf-school-galas-fundraisers" className="text-primary underline hover:no-underline">
-                school galas and fundraisers
-              </Link>
-              ,{" "}
-              <Link href="/mini-golf-weddings" className="text-primary underline hover:no-underline">
-                weddings
-              </Link>
-              ,{" "}
-              <Link href="/mini-golf-corporate-events" className="text-primary underline hover:no-underline">
-                corporate events and team building
-              </Link>
-              . We also specialise in indoor mini golf â€” perfect for venues and conferences. Browse
-              our{" "}
+            </ul>
+            <Text variant="lg" className="mx-auto mt-8 max-w-3xl text-foreground-secondary">
+              Our portable mini golf hire delivers mini putt setups for:
+            </Text>
+            <ul className="mt-4 flex flex-wrap justify-center gap-x-6 text-lg">
+              {[
+                ["/mini-golf-birthday-parties", "Parties and birthdays"],
+                ["/mini-golf-school-galas-fundraisers", "School galas and fundraisers"],
+                ["/mini-golf-weddings", "Weddings"],
+                ["/mini-golf-corporate-events", "Corporate events and team building"],
+              ].map(([href, label]) => (
+                <li key={href}>
+                  <Link href={href} className="inline-flex min-h-11 items-center text-primary underline hover:no-underline">
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Text variant="lg" className="mx-auto mt-8 max-w-3xl text-foreground-secondary">
+              We also specialise in indoor mini golf — perfect for venues and conferences. Browse our{" "}
               <Link href="/gallery" className="text-primary underline hover:no-underline">
                 event gallery
               </Link>{" "}
