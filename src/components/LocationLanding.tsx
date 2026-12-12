@@ -82,7 +82,7 @@ export function LocationLanding({ location }: { location: Location }) {
         </PhotoHero>
 
         {/* Areas covered */}
-        <section className="py-16 md:py-20">
+        <section className="section-y">
           <Container size="xl">
             <div className="mx-auto max-w-3xl">
               {restOfIntro && (
@@ -130,7 +130,7 @@ export function LocationLanding({ location }: { location: Location }) {
         )}
 
         {/* What's included */}
-        <section className="bg-background-secondary py-20">
+        <section className="bg-background-secondary section-y">
           <Container size="xl">
             <div className="mx-auto max-w-3xl">
               <Text variant="h2" className="font-bold tracking-tight text-foreground">
@@ -164,7 +164,7 @@ export function LocationLanding({ location }: { location: Location }) {
         </section>
 
         {/* FAQ */}
-        <section className="py-20">
+        <section className="section-y">
           <Container size="xl">
             <div className="mx-auto max-w-3xl">
               <Text variant="h2" className="font-bold tracking-tight text-foreground">

@@ -39,7 +39,7 @@ export function ImagePreview({ src, alt, title, loading = "lazy", priority = fal
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100">
           <div className="absolute inset-0 flex items-end p-6">
             <div className="translate-y-4 opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
-              <Text variant="lg" className="font-medium text-white">
+              <Text variant="lg" className="font-medium text-primary-foreground">
                 {title}
               </Text>
             </div>

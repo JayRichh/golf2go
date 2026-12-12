@@ -149,7 +149,7 @@ export default function MiniGolfHirePricesPage() {
         </PhotoHero>
 
         {/* Price ranges */}
-        <section className="py-20">
+        <section className="section-y">
           <Container size="xl">
             <div className="mx-auto max-w-3xl">
               <Text variant="h2" className="font-bold tracking-tight text-foreground">
@@ -186,7 +186,7 @@ export default function MiniGolfHirePricesPage() {
         </section>
 
         {/* What affects price */}
-        <section className="bg-background-secondary py-20">
+        <section className="bg-background-secondary section-y">
           <Container size="xl">
             <div className="mx-auto max-w-3xl">
               <Text variant="h2" className="font-bold tracking-tight text-foreground">
@@ -209,7 +209,7 @@ export default function MiniGolfHirePricesPage() {
         </section>
 
         {/* Included */}
-        <section className="py-20">
+        <section className="section-y">
           <Container size="xl">
             <div className="mx-auto max-w-3xl">
               <Text variant="h2" className="font-bold tracking-tight text-foreground">
@@ -253,7 +253,7 @@ export default function MiniGolfHirePricesPage() {
         </section>
 
         {/* FAQ */}
-        <section className="bg-background-secondary py-20">
+        <section className="bg-background-secondary section-y">
           <Container size="xl">
             <div className="mx-auto max-w-3xl">
               <Text variant="h2" className="font-bold tracking-tight text-foreground">

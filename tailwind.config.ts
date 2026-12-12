@@ -4,8 +4,8 @@ const config: Config = {
   content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
-      // One token set: semantic colours are CSS variables in globals.css. The default
-      // Tailwind palette covers the few neutral greys the navbar and form still use.
+      // One token set: semantic colours are CSS variables in globals.css. Use these, not
+      // the default Tailwind shades (gray-700, green-50 and the like).
       colors: {
         background: {
           DEFAULT: "var(--background)",
@@ -14,11 +14,13 @@ const config: Config = {
         foreground: {
           DEFAULT: "var(--foreground)",
           secondary: "var(--foreground-secondary)",
+          muted: "var(--foreground-muted)",
         },
         primary: {
           DEFAULT: "var(--primary)",
           foreground: "var(--primary-foreground)",
           hover: "var(--primary-hover)",
+          subtle: "var(--primary-subtle)",
         },
         border: "var(--border)",
         // Hex, not var(): the form panels use opacity modifiers (bg-error/10).

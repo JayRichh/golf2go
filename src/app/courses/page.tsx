@@ -224,7 +224,7 @@ export default function CoursesPage() {
       </CtaBand>
 
       {/* SEO Content Section */}
-      <section className="py-12 bg-background">
+      <section className="section-y-sm bg-background">
         <Container size="xl">
           <div className="mx-auto max-w-3xl text-center space-y-4">
             <Text variant="lg" className="text-foreground-secondary">

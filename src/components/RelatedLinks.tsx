@@ -14,7 +14,7 @@ export function RelatedLinks({ currentPath }: { currentPath: string }) {
   const areas = locations.filter((l) => l.path !== currentPath);
 
   return (
-    <section className="bg-background-secondary py-20">
+    <section className="bg-background-secondary section-y">
       <Container size="xl">
         <div className="mx-auto grid max-w-3xl gap-10 sm:grid-cols-2">
           <div>

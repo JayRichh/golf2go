@@ -17,7 +17,7 @@ export function PhotoHero({
   children: ReactNode;
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-gray-900 text-white">
+    <section className="relative isolate overflow-hidden bg-foreground text-primary-foreground">
       <Image src={image} alt={alt} fill priority sizes="100vw" className="-z-10 object-cover" />
       <div
         className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/65 to-black/50"

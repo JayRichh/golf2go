@@ -350,7 +350,7 @@ export default function HomePage() {
       </section>
 
       {/* Benefits Section */}
-      <section className="bg-background-secondary py-24">
+      <section className="bg-background-secondary section-y">
         <Container size="xl">
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-8">
             <div className="flex flex-col justify-center">

@@ -82,7 +82,7 @@ export function EventLanding({ event }: { event: EventType }) {
         </PhotoHero>
 
         {/* Highlights */}
-        <section className="py-16 md:py-20">
+        <section className="section-y">
           <Container size="xl">
             <div className="mx-auto max-w-3xl">
               {restOfIntro && (
@@ -108,7 +108,7 @@ export function EventLanding({ event }: { event: EventType }) {
         </section>
 
         {/* Long-form copy */}
-        <section className="bg-background-secondary py-20">
+        <section className="bg-background-secondary section-y">
           <Container size="xl">
             <div className="mx-auto max-w-3xl space-y-12">
               {event.body.map((section) => (
@@ -136,7 +136,7 @@ export function EventLanding({ event }: { event: EventType }) {
         </section>
 
         {/* FAQ */}
-        <section className="py-20">
+        <section className="section-y">
           <Container size="xl">
             <div className="mx-auto max-w-3xl">
               <Text variant="h2" className="font-bold tracking-tight text-foreground">
