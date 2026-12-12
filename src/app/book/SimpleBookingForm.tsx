@@ -1,12 +1,23 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { track } from "@vercel/analytics";
 import * as z from "zod";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { FormCheckbox } from "~/components/ui/FormCheckbox";
 import { FormField } from "~/components/ui/FormField";
 import { Text } from "~/components/ui/Text";
+import { calculatePrice } from "~/lib/prices";
+import { PHONE, PHONE_HREF } from "~/lib/site";
+
+/** Today as YYYY-MM-DD in the visitor's own time zone (toISOString would give the UTC date). */
+const localToday = () => new Date().toLocaleDateString("en-CA");
+
+const optionalCount = z
+  .string()
+  .optional()
+  .refine((v) => !v || Number(v) >= 1, "Enter 1 or more, or leave blank");
 
 // Simplified validation schema - NO reCAPTCHA
 const validationSchema = z.object({
@@ -14,11 +25,14 @@ const validationSchema = z.object({
   mobilePhone: z.string().regex(/^[0-9+\s()-]{8,}$/, "Please enter a valid phone number"),
   email: z.string().email("Please enter a valid email address"),
   companyName: z.string().optional(),
-  eventDate: z.string().min(1, "Event date is required"),
+  eventDate: z
+    .string()
+    .min(1, "Event date is required")
+    .refine((v) => v >= localToday(), "Event date can't be in the past"),
   eventLocation: z.string().min(1, "Event location is required"),
-  numberOfParticipants: z.string().min(1, "Number of participants is required"),
+  numberOfParticipants: optionalCount,
   numberOfHoles: z.string().min(1, "Number of holes is required"),
-  numberOfDays: z.string().min(1, "Number of days is required"),
+  numberOfDays: optionalCount,
   additionalRequirements: z.string().optional(),
   acceptTerms: z.boolean().refine(val => val === true, "You must accept the terms and conditions"),
   // Hidden honeypot field - bots will fill this
@@ -27,33 +41,13 @@ const validationSchema = z.object({
 
 type SimpleFormData = z.infer<typeof validationSchema>;
 
-const pricingTable = {
-  1: {1:190.00,2:304.00,3:408.50,4:503.50,5:589.00,6:665.00,7:731.50},
-  2: {1:260.00,2:416.00,3:559.00,4:689.00,5:806.00,6:910.00,7:1001.00},
-  3: {1:338.00,2:540.80,3:726.70,4:895.70,5:1047.80,6:1183.00,7:1301.30},
-  4: {1:395.00,2:632.00,3:849.25,4:1046.75,5:1224.50,6:1382.50,7:1520.75},
-  5: {1:448.00,2:716.80,3:963.20,4:1187.20,5:1388.80,6:1568.00,7:1724.80},
-  6: {1:495.00,2:792.00,3:1064.25,4:1331.75,5:1534.50,6:1732.50,7:1905.75},
-  9: {1:575.00,2:920.00,3:1236.25,4:1523.75,5:1782.50,6:2012.50,7:2213.75},
-} as const;
-
-const calculatePrice = (holes: number, days: number) => {
-  if (days <= 7) {
-    return pricingTable[holes as keyof typeof pricingTable]?.[days as keyof typeof pricingTable[1]] || 0;
-  }
-  const weeks = Math.floor(days / 7);
-  const remainingDays = days % 7;
-  let price = weeks * pricingTable[holes as keyof typeof pricingTable][7];
-  if (remainingDays > 0) {
-    price += pricingTable[holes as keyof typeof pricingTable][remainingDays as keyof typeof pricingTable[1]];
-  }
-  return price;
-};
-
 export default function SimpleBookingForm() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Set after mount: /book is prerendered, so a render-time date would freeze at the build date.
+  const [today, setToday] = useState<string>();
+  useEffect(() => setToday(localToday()), []);
 
   const { register, handleSubmit, formState: { errors }, watch, setValue } = useForm<SimpleFormData>({
     resolver: zodResolver(validationSchema),
@@ -76,11 +70,11 @@ export default function SimpleBookingForm() {
 
   const formData = watch();
 
-  const price = useMemo(() => {
-    const days = Math.max(parseInt(formData.numberOfDays) || 1, 1);
-    const holes = parseInt(formData.numberOfHoles) || 1;
-    return calculatePrice(holes, days);
-  }, [formData.numberOfDays, formData.numberOfHoles]);
+  const days = Math.max(parseInt(formData.numberOfDays ?? "") || 1, 1);
+  const price = useMemo(
+    () => calculatePrice(parseInt(formData.numberOfHoles) || 1, days),
+    [days, formData.numberOfHoles],
+  );
 
   const onSubmit = async (data: SimpleFormData) => {
     setLoading(true);
@@ -89,7 +83,7 @@ export default function SimpleBookingForm() {
     try {
       // Simple bot detection - check honeypot
       if (data._honeypot && data._honeypot.trim() !== '') {
-        throw new Error("Security check failed. Please try again.");
+        throw new Error("Security check failed.");
       }
 
       // Remove honeypot from submission data
@@ -101,13 +95,15 @@ export default function SimpleBookingForm() {
         body: JSON.stringify(submitData),
       });
 
-      const result = await response.json();
+      // A platform error page is HTML, not JSON: fall back to the generic message.
+      const result = await response.json().catch(() => ({}));
       if (!response.ok) {
-        throw new Error(result.error || "Failed to submit form");
+        throw new Error(result.error || "We couldn't send your booking request.");
       }
       setSuccess(true);
+      track("quote_submitted", { holes: data.numberOfHoles });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to send booking request. Please try again or contact us directly.");
+      setError(err instanceof Error ? err.message : "We couldn't send your booking request.");
     } finally {
       setLoading(false);
     }
@@ -133,12 +129,7 @@ export default function SimpleBookingForm() {
       onSubmit={handleSubmit(onSubmit)}
       className="space-y-12"
       noValidate
-      itemScope
-      itemType="https://schema.org/ReservationForm"
     >
-      <meta itemProp="name" content="Mini Golf Hire Booking Form" />
-      <meta itemProp="description" content="Book portable mini golf and mini putt hire for your event" />
-
       {/* Honeypot field - hidden from users */}
       <input
         {...register("_honeypot")}
@@ -154,7 +145,7 @@ export default function SimpleBookingForm() {
         <legend className="text-2xl font-semibold">Contact Information</legend>
         <Text variant="sm" className="block text-foreground-secondary">Your details for booking confirmation</Text>
 
-        <div className="grid gap-6 lg:grid-cols-2" itemScope itemType="https://schema.org/Organization">
+        <div className="grid gap-6 lg:grid-cols-2">
           <FormField
             name="contactPerson"
             label="Contact Person"
@@ -162,6 +153,7 @@ export default function SimpleBookingForm() {
             required
             error={errors.contactPerson?.message}
             placeholder="Full name"
+            autoComplete="name"
           />
           <FormField
             name="mobilePhone"
@@ -171,6 +163,7 @@ export default function SimpleBookingForm() {
             required
             error={errors.mobilePhone?.message}
             placeholder="021 123 4567"
+            autoComplete="tel"
           />
           <FormField
             name="email"
@@ -180,6 +173,7 @@ export default function SimpleBookingForm() {
             required
             error={errors.email?.message}
             placeholder="your@email.com"
+            autoComplete="email"
           />
           <FormField
             name="companyName"
@@ -187,7 +181,7 @@ export default function SimpleBookingForm() {
             register={register}
             error={errors.companyName?.message}
             placeholder="Optional"
-            itemProp="name"
+            autoComplete="organization"
           />
         </div>
       </fieldset>
@@ -204,6 +198,7 @@ export default function SimpleBookingForm() {
             type="date"
             register={register}
             required
+            min={today}
             error={errors.eventDate?.message}
           />
           <FormField
@@ -219,9 +214,9 @@ export default function SimpleBookingForm() {
             label="Number of Participants"
             type="number"
             register={register}
-            required
+            min={1}
             error={errors.numberOfParticipants?.message}
-            placeholder="Approx. number of people"
+            placeholder="Optional, approx. number of people"
           />
           <FormField
             name="numberOfHoles"
@@ -246,23 +241,21 @@ export default function SimpleBookingForm() {
             label="Number of Days"
             type="number"
             register={register}
-            required
+            min={1}
             error={errors.numberOfDays?.message}
-            placeholder="How many days needed"
+            placeholder="Optional, 1 if left blank"
           />
         </div>
 
         {/* Price Estimate */}
-        {formData.numberOfHoles && formData.numberOfDays && (
-          <div itemScope itemType="https://schema.org/Offer" aria-live="polite">
-            <meta itemProp="priceCurrency" content="NZD" />
-            <meta itemProp="availability" content="https://schema.org/InStock" />
+        {formData.numberOfHoles && (
+          <div aria-live="polite">
             <p className="flex flex-wrap items-baseline gap-x-2">
               <span className="font-semibold">Estimated Price</span>
-              <span className="text-xl font-bold text-primary" itemProp="price">${price.toFixed(2)}</span>
+              <span className="text-xl font-bold text-primary">${price.toFixed(2)}</span>
               <span className="text-sm text-foreground-secondary">NZD excl. GST</span>
               <span className="text-sm text-foreground-secondary">
-                ({formData.numberOfHoles} hole{parseInt(formData.numberOfHoles)>1?'s':''} for {formData.numberOfDays} day{parseInt(formData.numberOfDays)>1?'s':''})
+                ({formData.numberOfHoles} hole{parseInt(formData.numberOfHoles)>1?'s':''} for {days} day{days>1?'s':''})
               </span>
             </p>
             <ul className="mt-1 text-sm text-foreground-secondary">
@@ -304,7 +297,13 @@ export default function SimpleBookingForm() {
         {error && (
           <div role="alert" aria-live="assertive" className="rounded-md bg-error/10 p-4 text-error">
             <Text variant="base" className="font-semibold">Something went wrong</Text>
-            <Text variant="sm" className="block">{error}</Text>
+            <Text variant="sm" className="block">
+              {error} Please try again or call{" "}
+              <a href={PHONE_HREF} className="font-semibold underline hover:no-underline">
+                {PHONE}
+              </a>
+              .
+            </Text>
           </div>
         )}
 

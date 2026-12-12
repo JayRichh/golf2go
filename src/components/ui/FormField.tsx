@@ -11,6 +11,8 @@ export interface FormFieldProps {
   itemProp?: string;
   placeholder?: string;
   rows?: number;
+  min?: string | number;
+  autoComplete?: string;
 }
 
 export function FormField({
@@ -24,6 +26,8 @@ export function FormField({
   itemProp,
   placeholder,
   rows = 4,
+  min,
+  autoComplete,
 }: FormFieldProps) {
   const errorId = `${name}-error`;
   const inputProps = {
@@ -31,6 +35,7 @@ export function FormField({
     ...register(name),
     ...(itemProp ? { itemProp } : {}),
     ...(placeholder ? { placeholder } : {}),
+    ...(autoComplete ? { autoComplete } : {}),
     "aria-invalid": error ? true : undefined,
     "aria-describedby": error ? errorId : undefined,
     className: `form-input w-full rounded-lg border bg-background px-4 py-2 text-foreground placeholder:text-gray-500 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary ${
@@ -62,7 +67,7 @@ export function FormField({
           ))}
         </select>
       ) : (
-        <input type={type} {...inputProps} />
+        <input type={type} {...inputProps} min={min} />
       )}
 
       {error && (
