@@ -60,3 +60,10 @@ export const WHATS_INCLUDED = [
   'Great for all ages',
   'Parties, fundraisers & corporate events',
 ] as const
+
+export const PAST_DATE_MESSAGE = "Event date can't be in the past"
+
+/** True for a YYYY-MM-DD date that is today or later in New Zealand time (the server runs in UTC). */
+export const isBookableDate = (v: string, now = new Date()): boolean =>
+  /^\d{4}-\d{2}-\d{2}$/.test(v) &&
+  v >= now.toLocaleDateString('en-CA', { timeZone: 'Pacific/Auckland' })
