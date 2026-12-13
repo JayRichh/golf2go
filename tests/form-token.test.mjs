@@ -17,6 +17,7 @@ test("missing, forged, instant and day-old tokens are refused", () => {
   assert.equal(formTokenProblem("nonsense", secret, t0), "missing");
   assert.equal(formTokenProblem(`${t0 + 1}.${token.split(".")[1]}`, secret, t0 + 10_000), "bad_signature");
   assert.equal(formTokenProblem(issueFormToken("other-secret", t0), secret, t0 + 10_000), "bad_signature");
+  assert.equal(formTokenProblem(`${t0}.${"é".repeat(64)}`, secret, t0 + 10_000), "bad_signature");
   assert.equal(formTokenProblem(token, secret, t0 + MIN_AGE_MS - 1), "too_fast");
   assert.equal(formTokenProblem(token, secret, t0 + MAX_AGE_MS + 1), "expired");
 });

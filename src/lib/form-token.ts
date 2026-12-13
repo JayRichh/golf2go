@@ -19,7 +19,9 @@ export function formTokenProblem(
   if (typeof token !== "string" || !token.includes(".")) return "missing";
   const [issued, mac] = token.split(".");
   const expected = sign(issued, secret);
-  if (mac.length !== expected.length || !timingSafeEqual(Buffer.from(mac), Buffer.from(expected))) {
+  const given = Buffer.from(mac);
+  const wanted = Buffer.from(expected);
+  if (given.length !== wanted.length || !timingSafeEqual(given, wanted)) {
     return "bad_signature";
   }
   const age = now - Number(issued);

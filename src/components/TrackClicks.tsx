@@ -10,7 +10,7 @@ export function TrackClicks() {
     try {
       if (!sessionStorage.getItem("g2g_origin")) {
         const params = new URLSearchParams(window.location.search);
-        let foundVia = "Typed the address or used a bookmark";
+        let foundVia = "Not known (no referring site)";
         if (document.referrer) {
           const host = new URL(document.referrer).hostname.replace(/^www\./, "");
           if (host !== window.location.hostname.replace(/^www\./, "")) foundVia = host;

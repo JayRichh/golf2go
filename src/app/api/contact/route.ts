@@ -93,7 +93,7 @@ export async function POST(request: NextRequest) {
       // One line per refusal, no personal data: count "booking_reject reason=" in the logs.
       console.warn(`booking_reject reason=${tokenProblem}`);
       return NextResponse.json(
-        { error: "Security check failed. Please refresh the page and send again.", retry: true },
+        { error: "Security check failed. Please press Send again.", retry: true },
         { status: 400 }
       );
     }
