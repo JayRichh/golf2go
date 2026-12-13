@@ -49,6 +49,26 @@ export default function SimpleBookingForm() {
   const [today, setToday] = useState<string>();
   useEffect(() => setToday(localToday()), []);
 
+  // The bot check: a signed timestamp fetched when the page loads and sent back with the form.
+  // The server refuses one younger than 3 seconds, so the form waits until it is old enough.
+  const formToken = useRef<{ value: string; at: number }>();
+  const loadFormToken = () =>
+    fetch("/api/contact")
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.formToken) formToken.current = { value: d.formToken, at: Date.now() };
+      })
+      .catch(() => {});
+  const readyFormToken = async () => {
+    if (!formToken.current) await loadFormToken();
+    const wait = formToken.current ? 3200 - (Date.now() - formToken.current.at) : 0;
+    if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
+    return formToken.current?.value;
+  };
+  useEffect(() => {
+    loadFormToken();
+  }, []);
+
   const { register, handleSubmit, formState: { errors }, watch, setValue } = useForm<SimpleFormData>({
     resolver: zodResolver(validationSchema),
     mode: "onChange",
@@ -89,14 +109,31 @@ export default function SimpleBookingForm() {
       // Remove honeypot from submission data
       const { _honeypot, ...submitData } = data;
 
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: {"Content-Type":"application/json"},
-        body: JSON.stringify(submitData),
-      });
+      // Only the three origin details are copied, so stored data can never replace a form field.
+      let origin = {};
+      try {
+        const { foundVia, campaign, firstPage } = JSON.parse(sessionStorage.getItem("g2g_origin") ?? "{}");
+        origin = { foundVia, campaign, firstPage };
+      } catch {
+        // No origin details: the email says "Not known".
+      }
 
-      // A platform error page is HTML, not JSON: fall back to the generic message.
-      const result = await response.json().catch(() => ({}));
+      const send = async () => {
+        const response = await fetch("/api/contact", {
+          method: "POST",
+          headers: {"Content-Type":"application/json"},
+          body: JSON.stringify({ ...submitData, ...origin, formToken: await readyFormToken() }),
+        });
+        // A platform error page is HTML, not JSON: fall back to the generic message.
+        return { response, result: await response.json().catch(() => ({})) };
+      };
+
+      let { response, result } = await send();
+      // A refused token (page open for over a day, or loaded before an update): fetch a new one and resend once.
+      if (!response.ok && result.retry) {
+        formToken.current = undefined;
+        ({ response, result } = await send());
+      }
       if (!response.ok) {
         throw new Error(result.error || "We couldn't send your booking request.");
       }

@@ -9,6 +9,11 @@ type EmailFormData = {
   numberOfHoles: string;
   numberOfDays?: string;
   additionalRequirements?: string;
+  // Where the enquiry came from (shown to the owner, never required).
+  foundVia?: string;
+  campaign?: string;
+  firstPage?: string;
+  approxLocation?: string;
 };
 
 const SMTP2GO_API_URL = "https://api.smtp2go.com/v3/email/send";
@@ -50,6 +55,16 @@ export function bookingEmailHtml(raw: EmailFormData) {
             ${formData.additionalRequirements ? `
               <h3 style="margin-top:0;margin-bottom:10px;font-size:16px;color:#004a2f;">Additional Requirements</h3>
               <p style="margin-top:0;">${formData.additionalRequirements}</p>
+            ` : ''}
+            ${formData.foundVia || formData.firstPage || formData.approxLocation ? `
+              <h3 style="margin-top:20px;margin-bottom:10px;font-size:16px;color:#004a2f;">Where this enquiry came from</h3>
+              <table style="width:100%;border-collapse:collapse;">
+                <tr><td style="padding:8px;border-bottom:1px solid #ddd;font-weight:bold;">Found the site via:</td><td style="padding:8px;border-bottom:1px solid #ddd;">${formData.foundVia || 'Not known'}</td></tr>
+                ${formData.campaign ? `<tr><td style="padding:8px;border-bottom:1px solid #ddd;font-weight:bold;">Campaign:</td><td style="padding:8px;border-bottom:1px solid #ddd;">${formData.campaign}</td></tr>` : ''}
+                <tr><td style="padding:8px;border-bottom:1px solid #ddd;font-weight:bold;">First page seen:</td><td style="padding:8px;border-bottom:1px solid #ddd;">${formData.firstPage || 'Not known'}</td></tr>
+                <tr><td style="padding:8px;border-bottom:1px solid #ddd;font-weight:bold;">Approximate location:</td><td style="padding:8px;border-bottom:1px solid #ddd;">${formData.approxLocation || 'Not known'}</td></tr>
+              </table>
+              <p style="margin:8px 0 0;font-size:12px;color:#666;">Location is estimated from the sender's internet connection and can be wrong on mobile data.</p>
             ` : ''}
           </div>
         </div>

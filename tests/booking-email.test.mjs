@@ -22,3 +22,19 @@ test("every form value is HTML-escaped in the booking email", () => {
     9
   );
 });
+
+test("the origin lines appear only when known, and are escaped", () => {
+  const base = {
+    contactPerson: "A B",
+    mobilePhone: "0210000000",
+    email: "a@b.test",
+    eventDate: "2027-01-02",
+    eventLocation: "Hall",
+    numberOfHoles: "9",
+  };
+  assert.ok(!bookingEmailHtml(base).includes("Where this enquiry came from"));
+  const html = bookingEmailHtml({ ...base, foundVia: "<b>google.com</b>", firstPage: "/courses", approxLocation: "Napier, HKB, NZ" });
+  assert.ok(html.includes("Where this enquiry came from"));
+  assert.ok(html.includes("&#60;b&#62;google.com&#60;/b&#62;") && !html.includes("<b>google.com"));
+  assert.ok(html.includes("Napier, HKB, NZ") && html.includes("/courses"));
+});
