@@ -229,7 +229,7 @@ const websiteSchema = {
     "@id": ORG_ID
   },
   inLanguage: "en-NZ",
-  copyrightYear: "2025",
+  copyrightYear: new Date().getFullYear(),
   copyrightHolder: {
     "@id": ORG_ID
   }

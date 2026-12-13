@@ -81,6 +81,5 @@ export const generateImageSchema = (baseUrl: string, image: any) => ({
   "copyrightHolder": {
     "@id": ORG_ID
   },
-  "copyrightYear": "2025",
   "license": `${baseUrl}/terms`
 });
