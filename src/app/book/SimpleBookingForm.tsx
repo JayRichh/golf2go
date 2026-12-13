@@ -49,6 +49,19 @@ export default function SimpleBookingForm() {
   const [today, setToday] = useState<string>();
   useEffect(() => setToday(localToday()), []);
 
+  // The bot check: a signed timestamp fetched when the page loads and sent back with the form.
+  const formToken = useRef<string>();
+  const loadFormToken = () =>
+    fetch("/api/contact")
+      .then((r) => r.json())
+      .then((d) => {
+        formToken.current = d.formToken;
+      })
+      .catch(() => {});
+  useEffect(() => {
+    loadFormToken();
+  }, []);
+
   const { register, handleSubmit, formState: { errors }, watch, setValue } = useForm<SimpleFormData>({
     resolver: zodResolver(validationSchema),
     mode: "onChange",
@@ -89,15 +102,33 @@ export default function SimpleBookingForm() {
       // Remove honeypot from submission data
       const { _honeypot, ...submitData } = data;
 
+      // The token was not fetched on load (offline then): fetch it now and give it time to become valid.
+      if (!formToken.current) {
+        await loadFormToken();
+        await new Promise((resolve) => setTimeout(resolve, 3200));
+      }
+
+      let origin = {};
+      try {
+        origin = JSON.parse(sessionStorage.getItem("g2g_origin") ?? "{}");
+      } catch {
+        // No origin details: the email says "Not known".
+      }
+
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: {"Content-Type":"application/json"},
-        body: JSON.stringify(submitData),
+        body: JSON.stringify({ ...submitData, ...origin, formToken: formToken.current }),
       });
 
       // A platform error page is HTML, not JSON: fall back to the generic message.
       const result = await response.json().catch(() => ({}));
       if (!response.ok) {
+        // A refused token is replaced so that pressing Send again works.
+        if (result.retry) {
+          formToken.current = undefined;
+          loadFormToken();
+        }
         throw new Error(result.error || "We couldn't send your booking request.");
       }
       setSuccess(true);
