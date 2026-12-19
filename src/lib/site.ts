@@ -67,3 +67,7 @@ export const PAST_DATE_MESSAGE = "Event date can't be in the past"
 export const isBookableDate = (v: string, now = new Date()): boolean =>
   /^\d{4}-\d{2}-\d{2}$/.test(v) &&
   v >= now.toLocaleDateString('en-CA', { timeZone: 'Pacific/Auckland' })
+
+/** True only for a well-formed YYYY-MM-DD date earlier than today in New Zealand (#14). */
+export const isPastDate = (v: string, now = new Date()): boolean =>
+  /^\d{4}-\d{2}-\d{2}$/.test(v) && !isBookableDate(v, now)

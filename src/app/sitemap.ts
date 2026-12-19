@@ -65,8 +65,8 @@ const routes: Route[] = [
   {
     path: '/about',
     imgs: [
-      absUrl('/6-portable-mini-golf-corporate-event.jpg'),
-      absUrl('/5-cropped-golf2go-logo-1.jpg')
+      absUrl('/3-fun-portable-mini-golf.jpg'),
+      absUrl('/4-portable-miniature-golf.jpg')
     ]
   },
   { path: '/contact' },

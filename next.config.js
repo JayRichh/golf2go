@@ -6,6 +6,16 @@ const nextConfig = {
     minimumCacheTTL: 31536000,
     remotePatterns: [{ protocol: 'https', hostname: '**.golf2go.co.nz' }]
   },
+  async redirects() {
+    // Image renamed in PR #12; the old URL was in the sitemap and the /book OG image (#15).
+    return [
+      {
+        source: '/6-Forefront-400x400-Auckland-Forefront.jpg',
+        destination: '/6-portable-mini-golf-corporate-event.jpg',
+        permanent: true
+      }
+    ]
+  },
   async headers() {
     return [
       {

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { sendEmail } from "~/lib/email";
 import { formTokenProblem, issueFormToken } from "~/lib/form-token";
-import { PAST_DATE_MESSAGE, isBookableDate } from "~/lib/site";
+import { PAST_DATE_MESSAGE, isPastDate } from "~/lib/site";
 
 // Client errors are shown above "Please try again or call 021 849931".
 const SEND_FAILED = "We couldn't send your booking request.";
@@ -20,7 +20,8 @@ const simpleFormSchema = z.object({
   eventDate: z
     .string()
     .min(1, "Event date is required")
-    .refine((v) => isBookableDate(v), PAST_DATE_MESSAGE),
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Event date must be YYYY-MM-DD")
+    .refine((v) => !isPastDate(v), PAST_DATE_MESSAGE),
   eventLocation: z.string().min(1, "Event location is required"),
   numberOfParticipants: optionalCount,
   numberOfHoles: z.string().min(1, "Number of holes is required"),
@@ -75,7 +76,8 @@ export async function POST(request: NextRequest) {
       );
       const pastDate =
         error instanceof z.ZodError &&
-        error.errors.some((issue) => issue.message === PAST_DATE_MESSAGE);
+        // Only when the past date is the sole problem; any other error gets the general message.
+        error.errors.every((issue) => issue.message === PAST_DATE_MESSAGE);
       return NextResponse.json(
         { error: pastDate ? PAST_DATE_MESSAGE : "Some details look wrong. Please check the form." },
         { status: 400 }
