@@ -72,12 +72,12 @@ export async function POST(request: NextRequest) {
     } catch (error) {
       console.error(
         "Form validation failed:",
-        error instanceof z.ZodError ? error.errors : error
+        error instanceof z.ZodError ? error.issues : error
       );
       const pastDate =
         error instanceof z.ZodError &&
         // Only when the past date is the sole problem; any other error gets the general message.
-        error.errors.every((issue) => issue.message === PAST_DATE_MESSAGE);
+        error.issues.every((issue) => issue.message === PAST_DATE_MESSAGE);
       return NextResponse.json(
         { error: pastDate ? PAST_DATE_MESSAGE : "Some details look wrong. Please check the form." },
         { status: 400 }
